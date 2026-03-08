@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - The Napoleonic Wars</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/1280px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg'); background-size:cover; background-position:center 30%; filter:brightness(0.25) sepia(0.4); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1100px; margin:0 auto; padding:88px 24px; }
+    .sec-title { font-size:2.2rem; color:var(--gold-light); margin-bottom:12px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px 0; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+    .war-block {
+      display:grid; grid-template-columns:240px 1fr; gap:48px; align-items:start;
+      margin-bottom:72px; padding-bottom:72px;
+      border-bottom:1px solid rgba(201,168,76,0.1);
+    }
+    .war-block:last-child { border-bottom:none; }
+    @media (max-width:768px) { .war-block { grid-template-columns:1fr; } }
+    .war-meta { position:sticky; top:80px; }
+    .war-num { font-family:'Playfair Display',serif; font-size:4rem; color:rgba(201,168,76,0.12); font-weight:900; line-height:1; margin-bottom:-12px; }
+    .war-years { display:inline-block; padding:4px 14px; border:1px solid rgba(201,168,76,0.35); border-radius:2px; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+    .war-title { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); margin-bottom:8px; }
+    .war-outcome { display:flex; align-items:center; gap:8px; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-body); margin-top:16px; }
+    .badge-victory { background:rgba(100,180,80,0.15); color:#8BC878; border:1px solid rgba(100,180,80,0.3); padding:3px 10px; border-radius:2px; font-size:0.72rem; }
+    .badge-defeat { background:rgba(200,80,80,0.12); color:#D97070; border:1px solid rgba(200,80,80,0.25); padding:3px 10px; border-radius:2px; font-size:0.72rem; }
+    .badge-mixed { background:rgba(201,168,76,0.12); color:var(--gold); border:1px solid rgba(201,168,76,0.25); padding:3px 10px; border-radius:2px; font-size:0.72rem; }
+    .war-content h3 { font-size:1.2rem; color:var(--parchment); margin-bottom:12px; margin-top:24px; }
+    .war-content h3:first-child { margin-top:0; }
+    .key-battles { list-style:none; margin-top:12px; }
+    .key-battles li { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.07); color:var(--text-body); font-size:0.95rem; }
+    .key-battles li::before { content:'&#9654;'; color:var(--gold); font-size:0.65rem; margin-top:5px; flex-shrink:0; }
+    .pull-quote { border-left:3px solid var(--gold); padding-left:20px; margin:28px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--parchment); line-height:1.5; }
+    .btn-primary { display:inline-block; padding:13px 34px; background:var(--gold); color:var(--dark); font-weight:600; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-primary:hover { background:var(--gold-light); color:var(--dark); transform:translateY(-3px); }
+    .btn-primary:active { transform:translateY(0); }
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html" class="active">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Military History</p>
+    <h1 class="page-title">The <em>Napoleonic Wars</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 80px; text-align:center;">
+    <p class="lead">The Napoleonic Wars were a series of major conflicts that involved virtually every major European power. Waged from 1803 to 1815, they were a direct continuation of the wider French Revolutionary Wars and fundamentally reshaped Europe politically, militarily, and socially. At their height, Napoleon controlled or had subjugated most of continental Europe. In the end, a coalition of nations brought him down through a combination of military defeat, economic exhaustion, and the stubborn resilience of peoples who would not accept French domination.</p>
+  </div>
+
+  <!-- War 1 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">01</div>
+      <span class="war-years">1792 &ndash; 1802</span>
+      <div class="war-title">The French Revolutionary Wars</div>
+      <div class="war-outcome">Outcome: <span class="badge-victory">French Victory</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">The French Revolutionary Wars preceded the Napoleonic Wars proper but established the context for everything that followed. Revolutionary France went to war with most of Europe, driven by ideology as much as by strategy.</p>
+      <p>The wars began in April 1792 when France declared war on Austria. Prussia quickly joined Austria. In the opening months, the French army performed poorly. But at the Battle of Valmy in September 1792, a French artillery bombardment stopped a Prussian advance in its tracks. The invasion of France was halted, and the French Republic was saved.</p>
+      <p>Napoleon's first major role came during the Italian Campaign of 1796 to 1797. As commander of the Army of Italy, he conducted one of the most celebrated campaigns in military history. In 14 months he defeated Austria multiple times, captured Milan and Mantua, and forced the signing of the Treaty of Campo Formio.</p>
+      <p>The Egyptian Campaign of 1798 to 1799, while militarily successful on land, ended in strategic failure when Nelson destroyed the French fleet at the Battle of the Nile. But Napoleon's return to France and the coup of 18 Brumaire brought a decisive end to the revolutionary period.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Valmy, 1792: French artillery halts Prussian invasion</li>
+        <li>Battle of the Pyramids, 1798: Napoleon crushes the Mamluk cavalry in Egypt</li>
+        <li>Battle of the Nile, 1798: Nelson destroys the French fleet, stranding Napoleon's army</li>
+        <li>Battle of Marengo, 1800: Napoleon defeats Austria, securing northern Italy</li>
+        <li>Battle of Hohenlinden, 1800: Moreau defeats Austria in Germany, forcing peace</li>
+      </ul>
+      <p>The wars concluded with the Treaty of Luneville (1801) with Austria and the Treaty of Amiens (1802) with Britain. France had gained control of the left bank of the Rhine and established satellite republics in Italy, Switzerland, and the Netherlands.</p>
+    </div>
+  </div>
+
+  <!-- War 2 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">02</div>
+      <span class="war-years">1803 &ndash; 1806</span>
+      <div class="war-title">War of the Third Coalition</div>
+      <div class="war-outcome">Outcome: <span class="badge-victory">French Victory</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">The peace of Amiens lasted barely 14 months. Britain refused to evacuate Malta as agreed, and Napoleon refused to withdraw from the Netherlands and Switzerland. War resumed in May 1803. Britain, Austria, Russia, Sweden, and Naples formed the Third Coalition against France.</p>
+      <p>Napoleon massed his Grande Armee on the channel coast for a planned invasion of England. But Britain's naval victory at Trafalgar on October 21, 1805, where Nelson defeated the combined Franco-Spanish fleet, made any invasion impossible. Napoleon turned his army east instead.</p>
+      <p>The results were spectacular. Napoleon surrounded and captured an entire Austrian army of 30,000 men at Ulm without a major battle in October 1805. He then captured Vienna. On December 2, 1805, the first anniversary of his coronation, he destroyed the combined Austrian and Russian armies at the Battle of Austerlitz. It was one of the greatest military victories of all time.</p>
+      <p>Austria was forced to sign the Treaty of Pressburg, ceding Venetia to France's Italian kingdom and recognizing Napoleon's reorganization of Germany. The Holy Roman Empire, which had existed in some form for over a thousand years, was formally dissolved in August 1806.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Trafalgar, October 21, 1805: Nelson defeats the French fleet but dies in the victory</li>
+        <li>Surrender at Ulm, October 20, 1805: 30,000 Austrians captured without a major battle</li>
+        <li>Battle of Austerlitz, December 2, 1805: Napoleon's masterpiece; 36,000 allied casualties</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 3 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">03</div>
+      <span class="war-years">1806 &ndash; 1807</span>
+      <div class="war-title">War of the Fourth Coalition</div>
+      <div class="war-outcome">Outcome: <span class="badge-victory">French Victory</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">Prussia, alarmed by Napoleon's reorganization of Germany and the creation of the Confederation of the Rhine, formed a new coalition with Russia, Saxony, and Sweden. Napoleon responded with devastating speed.</p>
+      <p>On October 14, 1806, Napoleon smashed the Prussian army at the twin battles of Jena and Auerstedt. The Prussian military, once considered the finest in Europe, collapsed completely. Within three weeks Napoleon occupied Berlin. He issued the Berlin Decree, establishing the Continental System, his attempt to close Europe to British trade.</p>
+      <p>The Russians proved harder to beat. Napoleon fought them to a bloody draw at Eylau in February 1807, in a grueling winter battle that left deep impressions on both armies. He finally defeated them decisively at Friedland in June 1807. The two emperors met on a raft in the Niemen River at Tilsit and agreed to a peace that divided Europe between them.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Jena-Auerstedt, October 14, 1806: Prussian army destroyed in a single day</li>
+        <li>Battle of Eylau, February 7-8, 1807: Bloody winter battle; result disputed</li>
+        <li>Battle of Friedland, June 14, 1807: Russia decisively defeated; forces Treaty of Tilsit</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 4 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">04</div>
+      <span class="war-years">1807 &ndash; 1814</span>
+      <div class="war-title">The Peninsular War</div>
+      <div class="war-outcome">Outcome: <span class="badge-defeat">French Defeat</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">Napoleon himself called the Peninsular War his "Spanish Ulcer." It was the conflict that bled France slowly and steadily for seven years, tying down hundreds of thousands of French troops in a grinding war they could never quite win.</p>
+      <p>In 1807, Napoleon sent troops through Spain to invade Portugal, Britain's oldest ally. Then in 1808 he engineered a coup to place his brother Joseph on the Spanish throne. The Spanish people rose in revolt. This was not the warfare Napoleon understood. There were no massed armies to defeat in a single battle. Instead, his forces faced guerrilla fighters (the word "guerrilla" was coined during this conflict) who struck from ambush, harassed supply lines, and melted into the countryside.</p>
+      <p>Britain sent troops under Sir Arthur Wellesley, later the Duke of Wellington. Wellington proved to be Napoleon's most capable adversary, fighting a cautious but effective campaign that gradually wore down French strength. At the Battle of Salamanca in 1812, Wellington inflicted one of the worst single-day defeats a French army suffered in Spain. By 1813, Wellington had driven the French back to the Pyrenees.</p>
+      <div class="pull-quote">"That wretched Spanish affair killed me." Napoleon, on Saint Helena</div>
+      <p>The Peninsular War cost France approximately 300,000 men over seven years and consumed enormous resources. It demonstrated for the first time that Napoleon's military system had limits, and it proved that mass popular resistance could undermine even the most powerful army.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Bailen, 1808: 20,000 French troops surrender to a Spanish army; first major defeat of Napoleonic infantry</li>
+        <li>Battle of Talavera, 1809: Wellington holds off the French and receives his dukedom</li>
+        <li>Battle of Salamanca, 1812: Wellington's greatest victory; 14,000 French casualties in 40 minutes</li>
+        <li>Battle of Vitoria, 1813: Wellington drives the French from Spain entirely</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 5 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">05</div>
+      <span class="war-years">1809</span>
+      <div class="war-title">War of the Fifth Coalition</div>
+      <div class="war-outcome">Outcome: <span class="badge-victory">French Victory</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">Emboldened by France's difficulties in Spain, Austria launched another war in April 1809. It was the most dangerous challenge Napoleon faced since Austerlitz, and for a brief moment, it seemed it might topple him.</p>
+      <p>The Austrians had reformed their army and fought with new determination. Napoleon suffered his first clear tactical defeat at Aspern-Essling in May 1809, when an Austrian counterattack caught his army divided by the Danube. His chief of staff Marshal Lannes was mortally wounded. Napoleon was shaken.</p>
+      <p>He regrouped and, at Wagram on July 5 to 6, 1809, fought one of the largest battles of his career. With over 300,000 men on both sides, the two armies pounded each other for two days. Napoleon eventually broke the Austrian center with a massive artillery bombardment and a cavalry charge. Austria sued for peace, ceding further territory and paying a large indemnity.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Aspern-Essling, May 21-22, 1809: Napoleon's first clear defeat; Marshal Lannes killed</li>
+        <li>Battle of Wagram, July 5-6, 1809: Largest battle of the Napoleonic Wars to that date; French victory</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 6 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">06</div>
+      <span class="war-years">1812</span>
+      <div class="war-title">The French Invasion of Russia</div>
+      <div class="war-outcome">Outcome: <span class="badge-defeat">Catastrophic French Defeat</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">The Russian campaign of 1812 was the turning point of the Napoleonic era. It was the largest military expedition in history up to that time, and its failure broke the back of the French Empire.</p>
+      <p>Napoleon invaded Russia on June 24, 1812, with a force of approximately 450,000 combat troops and a total Grande Armee of around 600,000 men, drawn from France and every corner of the empire. The Russians retreated before him, refusing to give battle, burning crops, towns, and stores as they went.</p>
+      <p>The armies finally clashed at Borodino on September 7, 1812. It was the bloodiest single day of the entire Napoleonic Wars. The French suffered around 30,000 casualties; the Russians around 45,000. Napoleon took the field but failed to destroy the Russian army. He entered Moscow a week later to find it burning. He waited five weeks for a Russian peace offer that never came.</p>
+      <p>The French began their retreat from Moscow on October 19, 1812. The Russian winter descended early and with unusual severity. Temperatures fell to -30 degrees Celsius. Horses died in their tens of thousands. Soldiers froze to death on the march. The Russian army and Cossack raiders attacked constantly. At the Berezina River in late November, a catastrophic rearguard action allowed most of the remaining army to cross, but at enormous cost. Of the approximately 422,000 men who crossed the Niemen into Russia, fewer than 100,000 returned alive.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Smolensk, August 16-18, 1812: French capture city but fail to trap Russian army</li>
+        <li>Battle of Borodino, September 7, 1812: Bloodiest day of the Napoleonic Wars; 75,000 total casualties</li>
+        <li>Crossing of the Berezina, November 26-28, 1812: Desperate rearguard action; thousands drown or freeze</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 7 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">07</div>
+      <span class="war-years">1813 &ndash; 1814</span>
+      <div class="war-title">War of the Sixth Coalition</div>
+      <div class="war-outcome">Outcome: <span class="badge-defeat">French Defeat</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">The catastrophe in Russia triggered a general European uprising against Napoleon. Prussia switched sides in February 1813. Austria joined the coalition in August. Napoleon fought a brilliant defensive campaign in Germany, but he was outnumbered and his new, younger army lacked the experience of the men he had lost in Russia.</p>
+      <p>The decisive moment came at the Battle of Leipzig in October 1813, the largest battle of the Napoleonic Wars and the largest land battle in history before the 20th century. Over 600,000 men were engaged over four days. Napoleon fought skillfully but was overwhelmed by numbers. The French lost about 80,000 men. The allied victory ended French dominance of Germany entirely.</p>
+      <p>Napoleon retreated to France. The Campaign of France in early 1814 showed flashes of his old genius as he defeated allied columns separately with inferior numbers. But the allies had learned from bitter experience. They refused to be drawn into a decisive engagement. They pushed steadily toward Paris.</p>
+      <p>Paris fell on March 30, 1814. Napoleon's marshals, exhausted and unwilling to continue, pressured him to abdicate. On April 11, 1814, Napoleon signed the Treaty of Fontainebleau and abdicated the throne. He was exiled to the island of Elba.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Lutzen, May 2, 1813: French victory but unable to exploit it</li>
+        <li>Battle of Leipzig, October 16-19, 1813: "Battle of Nations"; largest battle in history before 1914</li>
+        <li>Battle of La Rothiere, February 1, 1814: French defeat in France itself</li>
+        <li>Battle of Craonne, March 7, 1814: One of Napoleon's last victories</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- War 8 -->
+  <div class="war-block">
+    <div class="war-meta">
+      <div class="war-num">08</div>
+      <span class="war-years">1815</span>
+      <div class="war-title">The Hundred Days and Seventh Coalition</div>
+      <div class="war-outcome">Outcome: <span class="badge-defeat">Final Defeat</span></div>
+    </div>
+    <div class="war-content">
+      <p class="lead">Napoleon escaped from Elba on February 26, 1815, and landed in southern France with approximately 700 men. His march to Paris became a triumph. The army sent to stop him defected to his side regiment by regiment. King Louis XVIII fled. Napoleon was back in Paris on March 20, 1815.</p>
+      <p>The European powers, then meeting at the Congress of Vienna, immediately declared Napoleon an outlaw and formed the Seventh Coalition. Napoleon had perhaps 300,000 men available. The allies could field over a million. He had to strike before they could concentrate.</p>
+      <p>Napoleon moved into Belgium with the Army of the North and attacked the two allied armies there before they could unite. He defeated the Prussians at Ligny on June 16 but failed to destroy them. On June 17, Marshal Ney failed to prevent Wellington from occupying the ridge of Mont Saint-Jean near the village of Waterloo.</p>
+      <p>The Battle of Waterloo on June 18, 1815, was Napoleon's final battle. His attacks on the British-held ridge made progress throughout the day but could not break it before the Prussians arrived on his right flank. The French Imperial Guard, committed in a last desperate attack in the early evening, was repulsed for the first time in its history. The French army broke. Napoleon fled the field.</p>
+      <p>He abdicated for the second and final time on June 22, 1815. He surrendered to the British and was exiled to Saint Helena, a remote island 1,200 miles from the nearest land in the South Atlantic Ocean. He would never leave.</p>
+      <h3>Key Engagements</h3>
+      <ul class="key-battles">
+        <li>Battle of Quatre Bras, June 16, 1815: Ney fails to destroy Wellington's army</li>
+        <li>Battle of Ligny, June 16, 1815: Napoleon defeats the Prussians but cannot destroy them</li>
+        <li>Battle of Waterloo, June 18, 1815: Napoleon's final defeat; the Guard is broken</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px 0;">
+    <a href="battles.html" class="btn-primary">Explore Individual Battles &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="battles.html">Battles</a>
+    <a href="empire.html">The Empire</a>
+    <a href="family.html">Family</a>
+    <a href="legacy.html">Legacy</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>

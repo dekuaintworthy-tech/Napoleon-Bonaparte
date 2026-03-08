@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - The French Empire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/578px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg'); background-size:cover; background-position:center 10%; filter:brightness(0.22) sepia(0.5); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1100px; margin:0 auto; padding:88px 24px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px 0; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+    .reform-section {
+      display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+      margin-bottom:80px; padding-bottom:80px;
+      border-bottom:1px solid rgba(201,168,76,0.1);
+    }
+    .reform-section:last-child { border-bottom:none; }
+    @media (max-width:768px) { .reform-section { grid-template-columns:1fr; gap:40px; } }
+    .reform-label { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+    .reform-title { font-size:1.9rem; color:var(--gold-light); margin-bottom:12px; }
+    .reform-year { display:inline-block; padding:3px 12px; border:1px solid rgba(201,168,76,0.35); border-radius:2px; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .reform-img { border-radius:6px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.5); }
+    .reform-img img { width:100%; display:block; filter:brightness(0.82) sepia(0.2); transition:filter 0.4s ease; }
+    .reform-img:hover img { filter:brightness(0.92) sepia(0.08); }
+    .fact-box {
+      background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.18);
+      border-radius:6px; padding:24px; margin-top:24px;
+    }
+    .fact-box-title { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+    .fact-box p { margin:0; font-size:0.95rem; color:var(--parchment); }
+    .reform-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:24px 0; }
+    .rs-item { background:rgba(10,10,20,0.5); border-radius:4px; padding:16px; text-align:center; }
+    .rs-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); font-weight:700; line-height:1.1; }
+    .rs-lbl { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-body); margin-top:4px; }
+    .pull-quote { border-left:3px solid var(--gold); padding-left:20px; margin:28px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--parchment); line-height:1.5; }
+    ul.plain-list { list-style:none; }
+    ul.plain-list li { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.07); color:var(--text-body); font-size:0.97rem; }
+    ul.plain-list li::before { content:'&#9654;'; color:var(--gold); font-size:0.6rem; margin-top:6px; flex-shrink:0; }
+    ul.plain-list li:last-child { border-bottom:none; }
+    .btn-primary { display:inline-block; padding:13px 34px; background:var(--gold); color:var(--dark); font-weight:600; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-primary:hover { background:var(--gold-light); color:var(--dark); transform:translateY(-3px); }
+    .btn-primary:active { transform:translateY(0); }
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html" class="active">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Governance and Reform</p>
+    <h1 class="page-title">The <em>French Empire</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 80px; text-align:center;">
+    <p class="lead">Napoleon Bonaparte was not only the greatest military commander of his age. He was also one of the most consequential administrators in European history. The institutions he created or reformed during his years as First Consul and Emperor transformed France and, through France, much of the world. Many of those institutions survive to this day.</p>
+    <p style="text-align:center; color:var(--text-body);">Napoleon once said that his Civil Code would be more enduring than his victories. He was right.</p>
+  </div>
+
+  <!-- The Napoleonic Code -->
+  <div class="reform-section">
+    <div>
+      <div class="reform-label">Legal Reform</div>
+      <span class="reform-year">Enacted 1804</span>
+      <h2 class="reform-title">The Napoleonic Code</h2>
+      <div class="divider"></div>
+      <p class="lead">The Code civil des Francais, known as the Napoleonic Code, was promulgated on March 21, 1804. It was the first coherent, comprehensive civil code to govern an entire modern nation. Napoleon regarded it as his greatest achievement, more lasting than any military victory.</p>
+      <p>Before the Revolution, France was governed by a patchwork of over 360 different local legal codes, many dating from Roman times and feudal practice. Rights and obligations varied dramatically from region to region, from town to town. Napoleon assembled a commission of four leading jurists and personally presided over many of their sessions. He later said that his discussions with this commission had been among the most useful of his life.</p>
+      <p>The Code established fundamental principles that were revolutionary for their time: equality of all citizens before the law, protection of private property, freedom of religion, abolition of feudal privileges, and the right to choose one's own profession. It abolished the legal remnants of serfdom and ended the practice of different legal rules for the nobility and commoners.</p>
+      <div class="pull-quote">"My glory is not to have won forty battles; for Waterloo's defeat will destroy the memory of as many victories. But what nothing will destroy, what will live eternally, is my Civil Code."</div>
+      <div class="fact-box">
+        <div class="fact-box-title">Global Impact</div>
+        <p>The Napoleonic Code became the model for civil law in France, Belgium, Luxembourg, and Monaco directly, and influenced the legal systems of Quebec, Louisiana, Italy, Spain, Portugal, Romania, and many Latin American and Middle Eastern countries. Over 70 countries around the world have legal systems based on or significantly influenced by Napoleonic law.</p>
+      </div>
+    </div>
+    <div>
+      <div class="reform-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/578px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg" alt="Napoleon on His Imperial Throne by Ingres" loading="lazy">
+      </div>
+      <p style="font-size:0.78rem; color:rgba(245,240,232,0.45); font-style:italic; margin-top:10px; margin-bottom:0;">Napoleon on His Imperial Throne, 1806. Painted by Jean-Auguste-Dominique Ingres. Army Museum, Paris.</p>
+      <div class="reform-stats" style="margin-top:28px;">
+        <div class="rs-item"><div class="rs-num">70+</div><div class="rs-lbl">Countries using Napoleonic-based law</div></div>
+        <div class="rs-item"><div class="rs-num">2,281</div><div class="rs-lbl">Articles in the original Code</div></div>
+        <div class="rs-item"><div class="rs-num">1804</div><div class="rs-lbl">Year enacted</div></div>
+        <div class="rs-item"><div class="rs-num">220+</div><div class="rs-lbl">Years in continuous use in France</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank of France -->
+  <div class="reform-section">
+    <div class="reform-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/600px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" alt="Napoleon Crossing the Alps" loading="lazy">
+    </div>
+    <div>
+      <div class="reform-label">Financial Reform</div>
+      <span class="reform-year">Founded 1800</span>
+      <h2 class="reform-title">The Bank of France</h2>
+      <div class="divider"></div>
+      <p class="lead">When Napoleon came to power in 1799, France was essentially bankrupt. The revolutionary wars had emptied the treasury, taxes were poorly collected, and the government's credit was non-existent. Napoleon rebuilt French finances from the ground up.</p>
+      <p>He founded the Bank of France on January 18, 1800, modeled partly on the Bank of England. The Bank was given the monopoly to issue banknotes and was charged with stabilizing the French currency, the franc. Napoleon personally held shares in the Bank and took a close interest in its operations. He once said that it was essential for the Bank to be "in the hands of the government, but not too much."</p>
+      <p>Napoleon also reformed the tax system, creating a professional corps of tax collectors to replace the chaotic system inherited from the Revolution. He established the Cour des comptes (Court of Accounts) to audit government finances, and created the first system of national accounts in French history.</p>
+      <p>The result was a dramatic improvement in French credit and financial stability. By 1802, France's public finances were in better shape than they had been since before the Revolution. Napoleon was able to fund his military campaigns without the financial crises that had helped bring down the monarchy.</p>
+      <ul class="plain-list">
+        <li>Bank of France founded January 18, 1800; still exists today</li>
+        <li>Franc stabilized; confidence in currency restored</li>
+        <li>National tax collection system professionalized</li>
+        <li>Cour des comptes created to audit government spending</li>
+        <li>Public debt restructured; government credit restored</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="reform-section">
+    <div>
+      <div class="reform-label">Educational Reform</div>
+      <span class="reform-year">1802 Onwards</span>
+      <h2 class="reform-title">The Lycee System</h2>
+      <div class="divider"></div>
+      <p class="lead">Before Napoleon, French secondary education was fragmented, dependent on private religious schools, and inconsistent in quality. Napoleon created the lycee system in 1802 as a network of state-funded secondary schools providing standardized, high-quality education throughout France.</p>
+      <p>The lycees were designed specifically to train the administrators, lawyers, engineers, and military officers that a modern state required. Curriculum was standardized, teaching was secular, and the schools were open to talented students regardless of their family's social status. Napoleon established a system of competitive examinations and scholarships to identify talent from across the country.</p>
+      <p>He also founded the University of France in 1808, a centralized authority overseeing all public education in the country, from primary school to university. This created a national educational framework that survived, with modifications, for most of the 19th and 20th centuries.</p>
+      <p>Napoleon was personally interested in science and mathematics. He surrounded himself with scientists and supported the Institut de France, the country's leading scientific body. Among those he sponsored were the mathematician Pierre-Simon Laplace and the chemist Antoine Fourcroy.</p>
+      <div class="fact-box">
+        <div class="fact-box-title">The Lycee Today</div>
+        <p>The lycee system Napoleon created in 1802 still forms the basis of French secondary education. The baccalaureat examination, which Napoleon introduced as a standardized leaving qualification, is still taken by French students today, over 200 years later.</p>
+      </div>
+    </div>
+    <div>
+      <div class="reform-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/800px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon" loading="lazy">
+      </div>
+      <p style="font-size:0.78rem; color:rgba(245,240,232,0.45); font-style:italic; margin-top:10px; margin-bottom:0;">The Coronation of Napoleon, 1807. Jacques-Louis David. Louvre Museum.</p>
+    </div>
+  </div>
+
+  <!-- Concordat -->
+  <div class="reform-section">
+    <div class="reform-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/600px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg" alt="Napoleon in His Study" loading="lazy">
+    </div>
+    <div>
+      <div class="reform-label">Religious Settlement</div>
+      <span class="reform-year">Signed 1801</span>
+      <h2 class="reform-title">The Concordat with the Pope</h2>
+      <div class="divider"></div>
+      <p class="lead">One of Napoleon's most politically important acts was the Concordat of 1801, an agreement with Pope Pius VII that healed the rupture between France and the Catholic Church created by the Revolution.</p>
+      <p>During the Revolution, the Church had been persecuted, clergy executed or exiled, and Church property confiscated. France was deeply divided between those loyal to the old Church and those committed to secular republicanism. Napoleon saw the Concordat as a practical solution to a social and political problem, not as an expression of personal piety. He was a pragmatist in religious matters.</p>
+      <p>The Concordat acknowledged Catholicism as "the religion of the great majority of French citizens" but did not make it the official state religion. The Pope recognized the confiscation of Church lands during the Revolution, in exchange for the French government paying the clergy's salaries. The government gained the right to nominate bishops, who would then receive spiritual investiture from the Pope.</p>
+      <p>This settlement was controversial and neither fully satisfied nor fully alienated either side. But it ended nearly a decade of religious civil war within France and allowed Napoleon to present himself as the restorer of social order.</p>
+    </div>
+  </div>
+
+  <!-- Legion of Honor -->
+  <div class="reform-section">
+    <div>
+      <div class="reform-label">State Honor</div>
+      <span class="reform-year">Founded 1802</span>
+      <h2 class="reform-title">The Legion of Honor</h2>
+      <div class="divider"></div>
+      <p class="lead">The Legion of Honor (Legion d'honneur) was established by Napoleon on May 19, 1802, as a merit-based order of distinction to reward outstanding service to France, whether military or civilian.</p>
+      <p>The concept was revolutionary. Before Napoleon, honors and titles in France (and everywhere else in Europe) were hereditary: you received them by birth, not by achievement. Napoleon abolished all old royal orders and replaced them with a single system in which rank was earned through distinguished service. A cobbler's son could earn the same Legion of Honor as a duke's.</p>
+      <p>Napoleon personally presided over the first investiture ceremony in July 1804. He distributed crosses to soldiers who had distinguished themselves in battle, to scientists who had made important discoveries, to administrators who had served the state with distinction. He wore the Legion cross himself at all times.</p>
+      <p>Napoleon was deeply conscious of the power of symbols and ceremonies. He understood that people fought and worked harder for glory and recognition than for money alone. The Legion of Honor was his way of creating a meritocratic elite loyal to the state rather than to the old aristocracy.</p>
+      <div class="fact-box">
+        <div class="fact-box-title">The Legion of Honor Today</div>
+        <p>The Legion of Honor still exists as France's highest civilian and military decoration, awarded to this day. It has been conferred on hundreds of thousands of French citizens and on foreign nationals, including Winston Churchill, Dwight D. Eisenhower, and many others. The headquarters remains at the Hotel de Salm in Paris.</p>
+      </div>
+    </div>
+    <div>
+      <div class="reform-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/800px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg" alt="Napoleon on the Battlefield of Eylau" loading="lazy">
+      </div>
+      <p style="font-size:0.78rem; color:rgba(245,240,232,0.45); font-style:italic; margin-top:10px; margin-bottom:0;">Napoleon wearing the Legion of Honor cross on the battlefield at Eylau, 1807. Gros.</p>
+      <div class="reform-stats" style="margin-top:28px;">
+        <div class="rs-item"><div class="rs-num">1802</div><div class="rs-lbl">Year founded</div></div>
+        <div class="rs-item"><div class="rs-num">5</div><div class="rs-lbl">Grades of the order</div></div>
+        <div class="rs-item"><div class="rs-num">Today</div><div class="rs-lbl">Still awarded in France</div></div>
+        <div class="rs-item"><div class="rs-num">75,000+</div><div class="rs-lbl">Living members worldwide</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infrastructure and Paris -->
+  <div class="reform-section">
+    <div class="reform-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/800px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon" loading="lazy">
+    </div>
+    <div>
+      <div class="reform-label">Public Works</div>
+      <span class="reform-year">1800 &ndash; 1815</span>
+      <h2 class="reform-title">Infrastructure and the Transformation of Paris</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon was as ambitious in stone and brick as he was on the battlefield. He transformed Paris from a medieval city into a modern imperial capital, and built infrastructure across France and the empire that survived for generations.</p>
+      <p>In Paris, he commissioned the construction of the Arc de Triomphe (begun 1806, completed 1836) to celebrate his victories. He built the Rue de Rivoli along the Tuileries Gardens. He constructed new bridges across the Seine, including the Pont d'Jena and Pont d'Austerlitz. He gave Paris its first numbering system for houses. He built new covered markets, new quays along the river, and new fountains supplying clean water throughout the city.</p>
+      <p>He also laid the foundations of Paris's first modern sewer system. Before Napoleon, Paris had essentially no sanitation infrastructure. He began the construction of covered sewers that would eventually develop into the system that Baron Haussmann would complete later in the 19th century.</p>
+      <p>Across France and the empire, Napoleon built roads connecting every major city to Paris, designed in part for rapid military movement but also vital for trade and communication. He built the road across the Simplon Pass connecting France to Italy, one of the great engineering achievements of the age. He expanded France's canal network, improving navigation on major rivers.</p>
+      <ul class="plain-list">
+        <li>Arc de Triomphe commissioned 1806</li>
+        <li>Rue de Rivoli constructed along the Tuileries</li>
+        <li>New bridges built across the Seine</li>
+        <li>First house numbering system in Paris</li>
+        <li>Simplon Pass road built across the Alps</li>
+        <li>National road network connecting all of France to Paris</li>
+        <li>Expansion of France's canal network</li>
+        <li>First modern sewer infrastructure in Paris begun</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px 0;">
+    <a href="family.html" class="btn-primary">Meet the Bonaparte Family &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="wars.html">Wars</a>
+    <a href="battles.html">Battles</a>
+    <a href="family.html">Family</a>
+    <a href="legacy.html">Legacy</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - Portrait Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/1280px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg'); background-size:cover; background-position:center 25%; filter:brightness(0.22) sepia(0.4); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1200px; margin:0 auto; padding:88px 24px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px auto; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+
+    /* GALLERY */
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+      gap:32px;
+    }
+    @media (max-width:480px) { .gallery-grid { grid-template-columns:1fr; } }
+    .gallery-item {
+      background:rgba(22,33,62,0.7); border:1px solid rgba(201,168,76,0.14);
+      border-radius:8px; overflow:hidden;
+      cursor:pointer;
+      transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow:0 2px 10px rgba(0,0,0,0.4);
+    }
+    .gallery-item:hover {
+      transform:translateY(-6px);
+      box-shadow:0 4px 12px rgba(201,168,76,0.1), 0 24px 56px rgba(0,0,0,0.55);
+      border-color:rgba(201,168,76,0.3);
+    }
+    .gallery-item:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+    .gallery-item:active { transform:translateY(-2px); }
+    .gallery-img-wrap { position:relative; overflow:hidden; }
+    .gallery-img-wrap img {
+      width:100%; display:block;
+      filter:brightness(0.85) sepia(0.1);
+      transition:transform 0.5s ease, filter 0.5s ease;
+    }
+    .gallery-item:hover .gallery-img-wrap img { transform:scale(1.04); filter:brightness(0.95) sepia(0.02); }
+    .gallery-img-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(10,10,20,0.7) 0%, transparent 50%);
+      opacity:0; transition:opacity 0.3s ease;
+      display:flex; align-items:flex-end; justify-content:center; padding-bottom:20px;
+    }
+    .gallery-item:hover .gallery-img-overlay { opacity:1; }
+    .gallery-zoom { color:var(--gold); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; }
+    .gallery-info { padding:20px 22px; }
+    .gallery-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold-light); margin-bottom:4px; }
+    .gallery-meta { font-size:0.8rem; color:var(--text-body); line-height:1.5; }
+    .gallery-meta span { display:inline-block; }
+    .gallery-meta .artist { color:var(--gold); }
+    .gallery-meta .year { color:rgba(245,240,232,0.55); }
+    .gallery-meta .location { font-style:italic; color:rgba(245,240,232,0.4); }
+    .gallery-desc { font-size:0.9rem; color:var(--text-body); margin-top:10px; line-height:1.55; }
+
+    /* FEATURED / WIDE ITEM */
+    .gallery-featured {
+      grid-column:1 / -1;
+      display:grid; grid-template-columns:1fr 1fr;
+      background:rgba(22,33,62,0.7); border:1px solid rgba(201,168,76,0.2);
+      border-radius:8px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.5);
+    }
+    @media (max-width:768px) { .gallery-featured { grid-template-columns:1fr; } }
+    .gallery-featured-img { position:relative; overflow:hidden; min-height:420px; }
+    .gallery-featured-img img { width:100%; height:100%; object-fit:cover; filter:brightness(0.85) sepia(0.1); }
+    .gallery-featured-info { padding:48px 40px; display:flex; flex-direction:column; justify-content:center; }
+    @media (max-width:640px) { .gallery-featured-info { padding:32px 24px; } }
+    .featured-badge { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+    .featured-title { font-size:2rem; color:var(--gold-light); margin-bottom:8px; }
+    .featured-meta { font-size:0.85rem; color:var(--text-body); margin-bottom:24px; line-height:1.6; }
+    .featured-desc { color:var(--text-body); font-size:0.97rem; line-height:1.7; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display:none; position:fixed; inset:0; z-index:1000;
+      background:rgba(0,0,0,0.92); backdrop-filter:blur(8px);
+      align-items:center; justify-content:center; padding:24px;
+    }
+    .lightbox.open { display:flex; }
+    .lightbox-inner { position:relative; max-width:90vw; max-height:90vh; display:flex; flex-direction:column; align-items:center; }
+    .lightbox-img { max-width:100%; max-height:80vh; object-fit:contain; border-radius:4px; box-shadow:0 8px 40px rgba(0,0,0,0.8); }
+    .lightbox-caption { margin-top:16px; text-align:center; }
+    .lightbox-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold-light); margin-bottom:4px; }
+    .lightbox-meta { font-size:0.82rem; color:var(--text-body); }
+    .lightbox-close {
+      position:absolute; top:-40px; right:-16px;
+      background:none; border:none; cursor:pointer;
+      color:rgba(245,240,232,0.6); font-size:1.8rem; line-height:1;
+      transition:color 0.2s ease, transform 0.2s ease;
+    }
+    .lightbox-close:hover { color:var(--parchment); transform:scale(1.2); }
+    .lightbox-close:focus-visible { outline:2px solid var(--gold); outline-offset:4px; border-radius:2px; }
+    .lightbox-nav {
+      position:fixed; top:50%; transform:translateY(-50%);
+      background:rgba(10,10,20,0.7); border:1px solid rgba(201,168,76,0.2);
+      border-radius:50%; width:48px; height:48px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; color:var(--gold); font-size:1.2rem;
+      transition:background 0.2s ease, color 0.2s ease;
+    }
+    .lightbox-nav:hover { background:rgba(201,168,76,0.15); color:var(--gold-light); }
+    .lightbox-nav:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .lightbox-prev { left:16px; }
+    .lightbox-next { right:16px; }
+
+    /* SECTION DIVIDER */
+    .section-sep { display:flex; align-items:center; gap:24px; margin:72px 0 48px; }
+    .section-sep::before, .section-sep::after { content:''; flex:1; height:1px; background:rgba(201,168,76,0.15); }
+    .section-sep-text { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); white-space:nowrap; }
+
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Public Domain Paintings</p>
+    <h1 class="page-title"><em>Portrait Gallery</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 64px; text-align:center;">
+    <p class="lead">Napoleon was one of the most painted figures in history. He understood the power of visual imagery and employed the greatest artists of his age to record his reign. These paintings are among the most celebrated in Western art and remain the defining visual record of the Napoleonic era. All works shown are in the public domain.</p>
+    <p style="color:var(--text-body); text-align:center;">Click any painting to view in full size.</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- Featured: Coronation -->
+    <div class="gallery-featured">
+      <div class="gallery-featured-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/1280px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon by Jacques-Louis David" loading="lazy">
+      </div>
+      <div class="gallery-featured-info">
+        <div class="featured-badge">Masterpiece &bull; Featured Work</div>
+        <h2 class="featured-title">The Coronation of Napoleon</h2>
+        <div class="featured-meta">
+          Jacques-Louis David &bull; 1805 to 1807 &bull; Oil on canvas, 979 x 629 cm<br>
+          Louvre Museum, Paris
+        </div>
+        <p class="featured-desc">One of the largest and most important paintings in the history of French art, this monumental work depicts the moment on December 2, 1804, when Napoleon crowns his wife Josephine at the Cathedral of Notre-Dame de Paris. Pope Pius VII is shown seated behind Napoleon, his hand raised in blessing. Napoleon had already placed the crown on his own head moments earlier. The painting took David two years to complete and contains over 200 individual portraits. Napoleon reportedly examined the finished work and raised his hat in salute, saying "David, I salute you."</p>
+      </div>
+    </div>
+
+    <!-- Napoleon Crossing the Alps -->
+    <div class="gallery-item" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="View Napoleon Crossing the Alps">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/600px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" alt="Napoleon Crossing the Alps by Jacques-Louis David" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon Crossing the Alps</h3>
+        <div class="gallery-meta">
+          <span class="artist">Jacques-Louis David</span> &bull;
+          <span class="year">1801</span> &bull;
+          <span class="location">Chateau de Malmaison</span>
+        </div>
+        <p class="gallery-desc">One of five versions painted by David, this shows Napoleon on a rearing horse crossing the Great St. Bernard Pass into Italy in May 1800. In reality, Napoleon crossed on a mule rather than a horse. When David asked Napoleon how he should portray him, Napoleon replied: "Calm upon a fiery steed." The names of Hannibal and Charlemagne are carved on the rocks at bottom left, alongside "Bonaparte."</p>
+      </div>
+    </div>
+
+    <!-- Napoleon in His Study -->
+    <div class="gallery-item" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="View Portrait of Napoleon in His Study">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/600px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg" alt="Portrait of Napoleon in His Study by David" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon in His Study at the Tuileries</h3>
+        <div class="gallery-meta">
+          <span class="artist">Jacques-Louis David</span> &bull;
+          <span class="year">1812</span> &bull;
+          <span class="location">National Gallery of Art, Washington D.C.</span>
+        </div>
+        <p class="gallery-desc">Painted in 1812, this portrait shows Napoleon in his study at four in the morning, having just completed work on the Napoleonic Code. His candles are burned down to stubs, suggesting he has been working through the night. His sword lies on the table rather than at his side, emphasizing his role as lawgiver rather than warrior. It is one of the most humanizing portraits of Napoleon ever painted.</p>
+      </div>
+    </div>
+
+    <!-- Napoleon on Imperial Throne -->
+    <div class="gallery-item" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="View Napoleon on His Imperial Throne by Ingres">
+      <div class="gallery-img-wrap" style="background:#0a0a14;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/450px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg" alt="Napoleon on His Imperial Throne by Jean-Auguste-Dominique Ingres" loading="lazy" style="max-height:420px; margin:0 auto; object-fit:contain;">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon on His Imperial Throne</h3>
+        <div class="gallery-meta">
+          <span class="artist">Jean-Auguste-Dominique Ingres</span> &bull;
+          <span class="year">1806</span> &bull;
+          <span class="location">Army Museum (Musee de l'Armee), Paris</span>
+        </div>
+        <p class="gallery-desc">This extraordinary painting presents Napoleon as a near-divine being: frontally posed like a Byzantine icon, draped in ermine and silk, holding the scepter of Charlemagne and the hand of justice. The painting was controversial when exhibited; critics felt it was too archaic and hieratic. Napoleon himself reportedly disliked it. Today it is recognized as one of the supreme expressions of imperial imagery in Western art.</p>
+      </div>
+    </div>
+
+    <!-- Napoleon at Eylau -->
+    <div class="gallery-item" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="View Napoleon on the Battlefield of Eylau by Gros">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/800px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg" alt="Napoleon on the Battlefield of Eylau by Antoine-Jean Gros" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon on the Battlefield of Eylau</h3>
+        <div class="gallery-meta">
+          <span class="artist">Antoine-Jean Gros</span> &bull;
+          <span class="year">1808</span> &bull;
+          <span class="location">Louvre Museum, Paris</span>
+        </div>
+        <p class="gallery-desc">Gros was commissioned to paint a work glorifying Napoleon's presence on the bloody battlefield of Eylau (February 1807). The result was more ambiguous than Napoleon expected. The painting shows a grieving Napoleon surrounded by the dead and dying of both sides, reaching down to comfort a wounded Polish soldier. It is one of the earliest Romantic depictions of the horror of war and a masterpiece of French Neoclassical painting.</p>
+      </div>
+    </div>
+
+    <!-- Battle of Austerlitz -->
+    <div class="gallery-item" onclick="openLightbox(4)" tabindex="0" role="button" aria-label="View The Battle of Austerlitz by Gerard">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Bataille_d%27Austerlitz.jpg/800px-Bataille_d%27Austerlitz.jpg" alt="The Battle of Austerlitz" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">The Battle of Austerlitz</h3>
+        <div class="gallery-meta">
+          <span class="artist">Francois Gerard</span> &bull;
+          <span class="year">1810</span> &bull;
+          <span class="location">Palace of Versailles</span>
+        </div>
+        <p class="gallery-desc">This large painting depicts the decisive moment at the Battle of Austerlitz on December 2, 1805. Napoleon is shown at the center on horseback, surveying the field as his armies destroy the combined Austrian and Russian forces. The battle, fought on the anniversary of his coronation, was Napoleon's greatest tactical victory and is still studied in military academies worldwide as a model of battlefield maneuver.</p>
+      </div>
+    </div>
+
+    <!-- Napoleon at Saint Helena -->
+    <div class="gallery-item" onclick="openLightbox(5)" tabindex="0" role="button" aria-label="View Napoleon on Saint Helena by Sandmann">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg/600px-Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg" alt="Napoleon Bonaparte on Saint Helena" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon Bonaparte on Saint Helena</h3>
+        <div class="gallery-meta">
+          <span class="artist">Francois Joseph Sandmann</span> &bull;
+          <span class="year">circa 1820</span> &bull;
+          <span class="location">Various collections</span>
+        </div>
+        <p class="gallery-desc">One of the few portraits painted during Napoleon's final exile on the island of Saint Helena. It shows an older, heavier Napoleon in the simple green uniform he preferred in his later years. He spent his six years on Saint Helena dictating his memoirs and constructing the "Napoleonic Legend" that would shape how he was remembered long after his death in 1821.</p>
+      </div>
+    </div>
+
+    <!-- Josephine -->
+    <div class="gallery-item" onclick="openLightbox(6)" tabindex="0" role="button" aria-label="View Portrait of Josephine de Beauharnais">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Josephine_beauharnais.jpg/600px-Josephine_beauharnais.jpg" alt="Portrait of Josephine de Beauharnais" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Portrait of Josephine de Beauharnais</h3>
+        <div class="gallery-meta">
+          <span class="artist">Pierre-Paul Prud'hon</span> &bull;
+          <span class="year">circa 1805</span> &bull;
+          <span class="location">Louvre Museum, Paris</span>
+        </div>
+        <p class="gallery-desc">This famous portrait of Empress Josephine shows her in an informal, contemplative pose at the Malmaison gardens. Prud'hon captures her legendary charm and melancholy grace. Born in Martinique in 1763, she was six years older than Napoleon and had been widowed by the Revolution. She was divorced by Napoleon in 1809 when she could not give him an heir. He was reportedly devastated by her death in 1814.</p>
+      </div>
+    </div>
+
+    <!-- Paul Delaroche portrait -->
+    <div class="gallery-item" onclick="openLightbox(7)" tabindex="0" role="button" aria-label="View Napoleon Bonaparte by Paul Delaroche">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Paul_Delaroche_-_Napoleon_Bonaparte.jpg/600px-Paul_Delaroche_-_Napoleon_Bonaparte.jpg" alt="Napoleon Bonaparte by Paul Delaroche" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon Bonaparte</h3>
+        <div class="gallery-meta">
+          <span class="artist">Paul Delaroche</span> &bull;
+          <span class="year">1848</span> &bull;
+          <span class="location">Musee de l'Armee, Paris</span>
+        </div>
+        <p class="gallery-desc">Painted 27 years after Napoleon's death, Delaroche's portrait is considered the most psychologically realistic image of Napoleon. Based on descriptions from people who knew him, it shows a tired, thoughtful man rather than a heroic conqueror. Napoleon is shown in a simple coat, seated in a plain chair, lost in thought. It captures the private man behind the legend in a way no court portrait could.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Second section: Battle scenes -->
+  <div class="section-sep">
+    <span class="section-sep-text">Historical Scenes</span>
+  </div>
+
+  <div class="gallery-grid">
+    <!-- Waterloo -->
+    <div class="gallery-item" onclick="openLightbox(8)" tabindex="0" role="button" aria-label="View The Battle of Waterloo 1815">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Waterloo_Battle_1815.PNG/800px-Waterloo_Battle_1815.PNG" alt="The Battle of Waterloo 1815" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">The Battle of Waterloo</h3>
+        <div class="gallery-meta">
+          <span class="artist">William Sadler</span> &bull;
+          <span class="year">1815</span> &bull;
+          <span class="location">Nationalgalerie, Berlin</span>
+        </div>
+        <p class="gallery-desc">This panoramic painting captures the chaos and scale of the Battle of Waterloo on June 18, 1815. The battle ended Napoleon's final attempt to restore his empire. Wellington's Anglo-Dutch army held the ridge of Mont Saint-Jean until the Prussian army arrived on Napoleon's flank. The French Imperial Guard was repulsed and the army broke. Napoleon abdicated four days later.</p>
+      </div>
+    </div>
+
+    <!-- Appiani portrait -->
+    <div class="gallery-item" onclick="openLightbox(9)" tabindex="0" role="button" aria-label="View Portrait of Napoleon as First Consul by Appiani">
+      <div class="gallery-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg/600px-Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg" alt="Portrait of Napoleon Bonaparte as First Consul by Andrea Appiani" loading="lazy">
+        <div class="gallery-img-overlay"><span class="gallery-zoom">View Full Size</span></div>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">Napoleon Bonaparte as First Consul</h3>
+        <div class="gallery-meta">
+          <span class="artist">Andrea Appiani</span> &bull;
+          <span class="year">1801</span> &bull;
+          <span class="location">Pinacoteca di Brera, Milan</span>
+        </div>
+        <p class="gallery-desc">Appiani was Napoleon's official court painter in Italy. This portrait shows Napoleon at 32, newly installed as First Consul of France. He appears confident and commanding, in the prime of his powers. The Italian campaign of 1796-1797, which had made his reputation, was only five years behind him. The Empire, Austerlitz, and the full scope of his achievement still lay ahead.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption">
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <div class="lightbox-meta" id="lightbox-meta"></div>
+    </div>
+  </div>
+  <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)" aria-label="Previous image">&#8592;</button>
+  <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)" aria-label="Next image">&#8594;</button>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="wars.html">Wars</a>
+    <a href="battles.html">Battles</a>
+    <a href="empire.html">The Empire</a>
+    <a href="family.html">Family</a>
+    <a href="legacy.html">Legacy</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All paintings are in the public domain. Sourced from Wikimedia Commons. Historical archive for educational purposes.</p>
+</footer>
+
+<script>
+  const paintings = [
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/800px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg',
+      title: 'Napoleon Crossing the Alps',
+      meta: 'Jacques-Louis David, 1801 — Chateau de Malmaison'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/800px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg',
+      title: 'Napoleon in His Study at the Tuileries',
+      meta: 'Jacques-Louis David, 1812 — National Gallery of Art, Washington D.C.'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/578px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg',
+      title: 'Napoleon on His Imperial Throne',
+      meta: 'Jean-Auguste-Dominique Ingres, 1806 — Army Museum, Paris'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/1280px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg',
+      title: 'Napoleon on the Battlefield of Eylau',
+      meta: 'Antoine-Jean Gros, 1808 — Louvre Museum, Paris'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Bataille_d%27Austerlitz.jpg/1280px-Bataille_d%27Austerlitz.jpg',
+      title: 'The Battle of Austerlitz',
+      meta: 'Francois Gerard, 1810 — Palace of Versailles'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg/800px-Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg',
+      title: 'Napoleon Bonaparte on Saint Helena',
+      meta: 'Francois Joseph Sandmann, circa 1820'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Josephine_beauharnais.jpg/800px-Josephine_beauharnais.jpg',
+      title: 'Portrait of Josephine de Beauharnais',
+      meta: 'Pierre-Paul Prud\'hon, circa 1805 — Louvre Museum, Paris'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Paul_Delaroche_-_Napoleon_Bonaparte.jpg/800px-Paul_Delaroche_-_Napoleon_Bonaparte.jpg',
+      title: 'Napoleon Bonaparte',
+      meta: 'Paul Delaroche, 1848 — Musee de l\'Armee, Paris'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Waterloo_Battle_1815.PNG/1280px-Waterloo_Battle_1815.PNG',
+      title: 'The Battle of Waterloo',
+      meta: 'William Sadler, 1815'
+    },
+    {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg/800px-Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg',
+      title: 'Napoleon Bonaparte as First Consul',
+      meta: 'Andrea Appiani, 1801 — Pinacoteca di Brera, Milan'
+    }
+  ];
+  let currentIdx = 0;
+
+  function openLightbox(idx) {
+    currentIdx = idx;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function updateLightbox() {
+    const p = paintings[currentIdx];
+    document.getElementById('lightbox-img').src = p.src;
+    document.getElementById('lightbox-img').alt = p.title;
+    document.getElementById('lightbox-title').textContent = p.title;
+    document.getElementById('lightbox-meta').textContent = p.meta;
+  }
+
+  function changeLightbox(dir) {
+    currentIdx = (currentIdx + dir + paintings.length) % paintings.length;
+    updateLightbox();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changeLightbox(-1);
+    if (e.key === 'ArrowRight') changeLightbox(1);
+  });
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // Keyboard support for gallery items
+  document.querySelectorAll('.gallery-item[tabindex]').forEach(function(item) {
+    item.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

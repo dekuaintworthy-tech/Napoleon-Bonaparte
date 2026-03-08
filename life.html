@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - His Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1A1A2E; --bg-mid: #16213E;
+      --gold: #C9A84C; --gold-light: #F0D080;
+      --parchment: #F5F0E8; --text-body: #C8B99A; --dark: #0D0D1A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background-color: var(--bg); color: var(--parchment); line-height: 1.7; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; letter-spacing: -0.02em; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,20,0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+    .nav-logo:hover { color: var(--gold-light); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-body); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--gold); font-size: 1.4rem; }
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(10,10,20,0.98); flex-direction: column; padding: 24px 32px; gap: 16px; border-bottom: 1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 0.95rem; }
+    }
+    .page-hero {
+      position: relative; height: 52vh; min-height: 380px;
+      display: flex; align-items: flex-end; padding-bottom: 64px;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/800px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg');
+      background-size: cover; background-position: center 15%;
+      filter: brightness(0.3) sepia(0.4);
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.5) 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .page-eyebrow { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .page-title { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; color: var(--parchment); letter-spacing: -0.03em; }
+    .page-title em { color: var(--gold-light); font-style: normal; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 88px 24px; }
+    .prose-wrap { max-width: 760px; margin: 0 auto; }
+    .section-head { margin-bottom: 48px; }
+    .sec-title { font-size: 2.2rem; color: var(--gold-light); margin-bottom: 12px; }
+    .divider { width: 56px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 16px 0; }
+    .divider-center { margin: 16px auto; }
+    p { color: var(--text-body); margin-bottom: 20px; font-size: 1.05rem; }
+    .lead { font-size: 1.2rem; color: var(--parchment); line-height: 1.7; margin-bottom: 28px; }
+    .chapter {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+      margin-bottom: 80px; padding-bottom: 80px;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .chapter:last-child { border-bottom: none; margin-bottom: 0; }
+    .chapter.reverse { direction: rtl; }
+    .chapter.reverse > * { direction: ltr; }
+    @media (max-width: 768px) {
+      .chapter { grid-template-columns: 1fr; }
+      .chapter.reverse { direction: ltr; }
+    }
+    .chapter-img {
+      position: relative; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4), 0 20px 48px rgba(0,0,0,0.35);
+    }
+    .chapter-img img {
+      width: 100%; display: block;
+      filter: brightness(0.85) sepia(0.15);
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+    .chapter-img:hover img { filter: brightness(0.95) sepia(0.05); transform: scale(1.02); }
+    .chapter-img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 24px 16px 12px;
+      font-size: 0.78rem; color: rgba(245,240,232,0.7); font-style: italic;
+    }
+    .chapter-text h2 { font-size: 1.9rem; color: var(--gold-light); margin-bottom: 10px; }
+    .chapter-text .date-badge {
+      display: inline-block; padding: 3px 12px;
+      border: 1px solid rgba(201,168,76,0.4); border-radius: 2px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .pull-quote {
+      border-left: 3px solid var(--gold); padding-left: 24px; margin: 32px 0;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.2rem; color: var(--parchment); line-height: 1.55;
+    }
+    .btn-primary {
+      display: inline-block; padding: 13px 34px;
+      background: var(--gold); color: var(--dark);
+      font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-primary:hover { background: var(--gold-light); color: var(--dark); transform: translateY(-3px); }
+    .btn-primary:active { transform: translateY(0); }
+    footer { background: var(--dark); border-top: 1px solid rgba(201,168,76,0.15); padding: 56px 24px; text-align: center; color: var(--text-body); font-size: 0.875rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold); margin-bottom: 16px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    .footer-links a { color: var(--text-body); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html" class="active">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Biography</p>
+    <h1 class="page-title">The Life of <em>Napoleon Bonaparte</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="prose-wrap" style="text-align:center; margin-bottom:72px;">
+    <p class="lead">Napoleon Bonaparte lived one of the most dramatic lives in recorded history. Born into a minor noble family on a small Mediterranean island, he rose through revolution and conquest to rule the largest empire Europe had seen since ancient Rome. His story is one of extraordinary ambition, military genius, political brilliance, and ultimately, tragic overreach.</p>
+  </div>
+
+  <!-- Chapter 1 -->
+  <div class="chapter">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg/600px-Napoleone_Bonaparte%2C_primo_console%2C_ritratto_da_Andrea_Appiani_%281801%29.jpg" alt="Portrait of Napoleon Bonaparte as First Consul by Andrea Appiani" loading="lazy">
+      <div class="chapter-img-caption">Napoleon Bonaparte as First Consul, 1801. Portrait by Andrea Appiani.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1769 &ndash; 1784</span>
+      <h2>Born in Corsica</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon was born on August 15, 1769, in Ajaccio, the capital of the island of Corsica. His birth name was Napoleone di Buonaparte. The island had been purchased from the Republic of Genoa by the Kingdom of France just one year earlier, in 1768, making Napoleon a French citizen by the narrowest of margins.</p>
+      <p>His father, Carlo Buonaparte, was a lawyer and a minor noble of Italian descent. His mother, Letizia Ramolino, was known for her iron character and strict upbringing. Napoleon was the second surviving child of eight. His elder brother Joseph would later become King of Spain, while his younger brothers Louis and Jerome would each rule kingdoms of their own.</p>
+      <p>Corsica in the 1770s was a rough and turbulent place. Napoleon grew up speaking Corsican and Italian. He did not learn French fluently until he was older, and throughout his life he retained a slight accent. He was a serious, solitary child who devoured books on history and mathematics.</p>
+      <div class="pull-quote">"I am a soldier because that is the special faculty I was born with; that is my life and my art."</div>
+      <p>In 1779, at the age of nine, Napoleon was sent to the Brienne-le-Chateau military academy in Champagne on a royal scholarship intended for children of the minor nobility. He was lonely there and was teased for his Corsican accent and modest origins, but he excelled at mathematics and showed an early passion for military history.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 2 -->
+  <div class="chapter reverse">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/600px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" alt="Napoleon Crossing the Alps by Jacques-Louis David" loading="lazy">
+      <div class="chapter-img-caption">Napoleon Crossing the Alps, 1801. Painted by Jacques-Louis David. Chateau de Malmaison version.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1784 &ndash; 1796</span>
+      <h2>Military Education and the Revolution</h2>
+      <div class="divider"></div>
+      <p class="lead">In October 1784, Napoleon transferred to the Ecole Militaire in Paris, the finest military school in France. He completed a two-year course in just one year and graduated in September 1785 as a second lieutenant in the French artillery. He was 16 years old.</p>
+      <p>He was posted to a regiment in Valence and later to Auxonne, spending several years in garrison duty. During this time he read voraciously: history, geography, politics, and economics. He was profoundly influenced by the writings of Enlightenment thinkers and by the lives of classical generals and statesmen.</p>
+      <p>When the French Revolution broke out in 1789, Napoleon was initially sympathetic to its ideals. He returned several times to Corsica during the early years of the Revolution, hoping to play a role in the island's political future. But after a falling out with the Corsican nationalist leader Pasquale Paoli, the entire Bonaparte family was forced to flee the island in 1793. Napoleon would never return.</p>
+      <p>Back in France, Napoleon aligned himself with the Jacobins. His moment came in September 1793 at the Siege of Toulon. A British-backed royalist force held the city and the harbor. Napoleon, a captain at the time, was appointed to command the besieging artillery. He formulated a bold plan to seize the key hilltop fort known as "Little Gibraltar," which controlled the harbor. His plan worked brilliantly. The British fleet was driven out, Toulon fell, and Napoleon was promoted to brigadier general at the age of 24.</p>
+      <p>In October 1795, when a royalist mob marched on the National Convention in Paris, Napoleon was ordered to suppress them. He did so with characteristic decisiveness, ordering artillery loaded with grapeshot to fire directly into the crowd. The "whiff of grapeshot" killed several hundred rioters and saved the Convention. He was promoted to major general and given command of the Army of the Interior.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 3 -->
+  <div class="chapter">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/600px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg" alt="Portrait of Napoleon in His Study by David" loading="lazy">
+      <div class="chapter-img-caption">Napoleon in His Study at the Tuileries, 1812. Painted by Jacques-Louis David. National Gallery of Art, Washington.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1796 &ndash; 1799</span>
+      <h2>The Italian Campaign and Egypt</h2>
+      <div class="divider"></div>
+      <p class="lead">In March 1796, Napoleon was given command of the Army of Italy. He was 26 years old and inheriting a demoralized, underfed, and poorly equipped force. Within weeks, he had transformed it. His address to his troops has become one of the most famous speeches in military history: "Soldiers, you are ill-fed and nearly naked. The government owes you much, and can give you nothing. Your patience and your courage are admirable, but they win you no glory, no fame. I will lead you into the most fertile plains in the world. There you will find flourishing cities, rich provinces. There you will harvest honor, glory, and wealth."</p>
+      <p>In a campaign lasting 14 months, Napoleon won 14 battles against the Austrians, capturing Milan, Mantua, and much of northern Italy. He forced Austria to sign the humiliating Treaty of Campo Formio in October 1797, which gave France effective control of northern Italy and the Austrian Netherlands. Napoleon had created the Cisalpine Republic, Italy's first modern state, and had sent hundreds of wagons loaded with Italian artworks back to Paris.</p>
+      <p>In 1798, Napoleon launched an audacious campaign against Egypt, ostensibly to disrupt British trade routes to India. He defeated the Mamluk army at the Battle of the Pyramids in July 1798. The French expedition also included 167 scholars and scientists whose discoveries, including the Rosetta Stone, would lay the foundations of modern Egyptology.</p>
+      <p>However, the campaign ultimately failed. The British admiral Horatio Nelson destroyed the French fleet at the Battle of the Nile, stranding Napoleon's army in Egypt. After a failed invasion of Syria, Napoleon abandoned his army and returned to France in August 1799, slipping past British patrols. He justified his return by pointing to the political crisis in Paris and to his conviction that only he could save the Republic.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 4 -->
+  <div class="chapter reverse">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/450px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg" alt="Napoleon on His Imperial Throne by Ingres" loading="lazy">
+      <div class="chapter-img-caption">Napoleon on His Imperial Throne, 1806. Painted by Jean-Auguste-Dominique Ingres. Army Museum, Paris.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1799 &ndash; 1804</span>
+      <h2>First Consul and the Path to Empire</h2>
+      <div class="divider"></div>
+      <p class="lead">On 18 Brumaire (November 9, 1799), Napoleon carried out a coup against the Directory, the five-man executive council governing France. With the help of his brother Lucien and key allies in the government, he abolished the Directory and established the Consulate, with himself as First Consul. Power was effectively his alone.</p>
+      <p>As First Consul, Napoleon moved with extraordinary energy to stabilize France after a decade of revolutionary chaos. He negotiated the Concordat of 1801 with Pope Pius VII, healing the rupture between France and the Catholic Church. He reformed the legal system, producing the Civil Code of 1804, known as the Napoleonic Code, which became the foundation of civil law in dozens of countries. He created the Bank of France, reorganized education, reformed taxation, and built new roads and canals.</p>
+      <p>On the battlefield, he ended the War of the Second Coalition by defeating Austria at the Battle of Marengo in June 1800. He negotiated the Treaty of Amiens with Britain in 1802, bringing a brief but welcome peace to Europe. The French people voted him Consul for Life.</p>
+      <p>In 1804, Napoleon moved to convert the Consulate into an Empire. A rigged plebiscite approved the change. On December 2, 1804, at the Cathedral of Notre-Dame de Paris, Napoleon was crowned Emperor of the French in the presence of Pope Pius VII. In a deliberate and symbolic act, he took the crown from the Pope's hands and placed it on his own head, then crowned his wife Josephine. He was making the point that he owed his power to no one, not even the Vicar of Christ.</p>
+      <div class="pull-quote">"I am the successor, not of Louis XVI, but of Charlemagne."</div>
+    </div>
+  </div>
+
+  <!-- Chapter 5 -->
+  <div class="chapter">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/800px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon by Jacques-Louis David" loading="lazy">
+      <div class="chapter-img-caption">The Coronation of Napoleon, 1807. Painted by Jacques-Louis David. Louvre Museum, Paris.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1804 &ndash; 1812</span>
+      <h2>The Height of the Empire</h2>
+      <div class="divider"></div>
+      <p class="lead">The years from 1805 to 1810 represent the zenith of Napoleon's power. He defeated Austria and Russia at Austerlitz (1805), Prussia at Jena and Auerstedt (1806), and Austria again at Wagram (1809). His empire stretched from Spain to the borders of Russia, and most of Europe's rulers were either related to him by blood or dependent on his favor.</p>
+      <p>He made his brother Joseph King of Spain, his brother Louis King of Holland, and his brother Jerome King of Westphalia. He placed his stepson Eugene as Viceroy of Italy. He created new kingdoms and reshuffled the map of Europe with a frequency that astonished contemporaries.</p>
+      <p>In 1809, Napoleon made the most painful decision of his personal life: he divorced Josephine, his wife of 13 years, because she had not given him an heir. In 1810 he married the 18-year-old Marie-Louise of Austria, daughter of the Habsburg Emperor. In 1811, she gave him a son, Napoleon-Francois-Joseph-Charles Bonaparte, whom Napoleon immediately named King of Rome.</p>
+      <p>Napoleon's domestic reforms during this period were extensive: he reorganized the Church, built Paris's first modern sewer system, commissioned the construction of the Arc de Triomphe, and presided over a flowering of French art, architecture, and science. But he was also increasingly autocratic, shutting down newspapers, jailing opponents without trial, and requiring ever larger conscriptions from a France that was growing weary of war.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 6 -->
+  <div class="chapter reverse">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/600px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg" alt="Napoleon on the Battlefield of Eylau by Antoine-Jean Gros" loading="lazy">
+      <div class="chapter-img-caption">Napoleon on the Battlefield of Eylau, 1808. Painted by Antoine-Jean Gros. Louvre Museum, Paris.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1812 &ndash; 1814</span>
+      <h2>Russia and the Great Retreat</h2>
+      <div class="divider"></div>
+      <p class="lead">The Russian campaign of 1812 was the beginning of the end. Napoleon invaded Russia on June 24 with approximately 450,000 fighting men drawn from across Europe. It was the largest army ever assembled in the history of war up to that point.</p>
+      <p>The Russians refused to give battle and retreated, burning their crops and towns as they went. The French marched deeper and deeper into a vast, empty country. On September 7, the two armies finally met at Borodino. It was the bloodiest single day of the Napoleonic Wars. The Russians suffered about 45,000 casualties; the French about 30,000. Napoleon won the field but failed to destroy the Russian army.</p>
+      <p>Napoleon entered Moscow on September 14 to find the city largely abandoned. The Russians set fire to the city themselves. Napoleon waited in the ruins for five weeks, hoping Tsar Alexander I would negotiate. The Tsar refused. In mid-October, Napoleon ordered the retreat.</p>
+      <p>What followed was catastrophic. The "Great Retreat" from Moscow was one of the worst military disasters in history. The Russian winter set in early and with brutal force. Supply lines collapsed. Horses died by the tens of thousands. Soldiers froze to death on the march. At the crossing of the Berezina River in late November, thousands drowned or were slaughtered by pursuing Cossacks. Of the nearly 600,000 men who had entered Russia, fewer than 100,000 returned to France.</p>
+      <p>The catastrophe was irreversible. Prussia, Austria, and Sweden all turned against Napoleon. The allied armies defeated him at the Battle of Leipzig in October 1813. By the spring of 1814, the allies had crossed into France. On April 11, 1814, Napoleon abdicated and was exiled to the island of Elba off the coast of Tuscany. He was given sovereignty over the island and allowed to keep a small guard.</p>
+    </div>
+  </div>
+
+  <!-- Chapter 7 -->
+  <div class="chapter">
+    <div class="chapter-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg/600px-Francois_Joseph_Sandmann_-_Napoleon_Bonaparte_on_Saint_Helena.jpg" alt="Napoleon Bonaparte on Saint Helena" loading="lazy">
+      <div class="chapter-img-caption">Napoleon Bonaparte on Saint Helena. Painted by Francois Joseph Sandmann, circa 1820.</div>
+    </div>
+    <div class="chapter-text">
+      <span class="date-badge">1815 &ndash; 1821</span>
+      <h2>The Hundred Days and Saint Helena</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon's exile on Elba lasted barely nine months. On February 26, 1815, he escaped from the island with a force of around 700 men and landed on the southern coast of France. As he marched north toward Paris, the army sent to stop him defected to his side. On March 20, 1815, he entered Paris in triumph without a shot being fired. King Louis XVIII fled.</p>
+      <p>Napoleon ruled for a further one hundred days, but his position was precarious. The European powers had already declared him an outlaw and were mobilizing massive armies. Napoleon moved first, attacking the allied forces in Belgium before they could fully unite. He defeated the Prussian army at Ligny on June 16. Two days later, on June 18, he met Wellington's Anglo-Dutch army at the small Belgian village of Waterloo.</p>
+      <p>The battle began well enough, but delays in the morning attack allowed Wellington to hold his position until the Prussians, whom Napoleon believed he had knocked out of the war, arrived on the French flank. The French army broke. Napoleon fled the field. On June 22, 1815, he abdicated for the second and final time.</p>
+      <p>Napoleon surrendered to the British and was exiled to Saint Helena, a remote volcanic island in the South Atlantic, more than 1,200 miles from the nearest land. He was 46 years old. He would never leave the island.</p>
+      <p>On Saint Helena, Napoleon spent his remaining years dictating his memoirs and constructing his legend. He portrayed himself as a champion of European liberalism and national self-determination, the defender of the French Revolution's principles against the reactionary monarchies of Europe. This narrative, known as the "Napoleonic Legend," had an enormous influence on the 19th century.</p>
+      <p>Napoleon died on May 5, 1821, at the age of 51. The official cause of death was stomach cancer, though some historians have proposed arsenic poisoning as a contributing factor. His last reported words were "France, the Army, the Head of the Army, Josephine." He was buried on Saint Helena. In 1840, his remains were brought back to Paris and interred in a grand tomb at Les Invalides, where they rest to this day, drawing visitors from around the world.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 40px 0 20px;">
+    <a href="wars.html" class="btn-primary">Explore the Napoleonic Wars &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="wars.html">Wars</a>
+    <a href="battles.html">Battles</a>
+    <a href="empire.html">The Empire</a>
+    <a href="family.html">Family</a>
+    <a href="legacy.html">Legacy</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>

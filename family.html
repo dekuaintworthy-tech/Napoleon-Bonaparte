@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - His Family</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Josephine_beauharnais.jpg/800px-Josephine_beauharnais.jpg'); background-size:cover; background-position:center 15%; filter:brightness(0.25) sepia(0.4); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1100px; margin:0 auto; padding:88px 24px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px 0; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+
+    /* Section title */
+    .section-heading { font-size:1.5rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; font-family:'Source Sans 3',sans-serif; font-weight:600; }
+    .section-title-serif { font-size:2.4rem; color:var(--gold-light); margin-bottom:24px; }
+
+    /* Wife profile */
+    .wife-block {
+      display:grid; grid-template-columns:340px 1fr; gap:64px; align-items:start;
+      margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid rgba(201,168,76,0.1);
+    }
+    @media (max-width:768px) { .wife-block { grid-template-columns:1fr; gap:40px; } }
+    .wife-block.reverse { direction:rtl; }
+    .wife-block.reverse > * { direction:ltr; }
+    @media (max-width:768px) { .wife-block.reverse { direction:ltr; } }
+    .portrait-wrap { position:relative; border-radius:6px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.5); }
+    .portrait-wrap img { width:100%; display:block; filter:brightness(0.85) sepia(0.15); transition:filter 0.4s ease; }
+    .portrait-wrap:hover img { filter:brightness(0.95) sepia(0.05); }
+    .portrait-caption { padding:12px 0 0; font-size:0.75rem; color:rgba(245,240,232,0.45); font-style:italic; }
+    .wife-dates { display:inline-block; padding:3px 12px; border:1px solid rgba(201,168,76,0.35); border-radius:2px; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+    .wife-title-name { font-size:2.4rem; color:var(--gold-light); margin-bottom:4px; }
+    .wife-subtitle { color:var(--text-body); font-style:italic; font-size:1rem; margin-bottom:24px; }
+
+    /* Siblings grid */
+    .siblings-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:28px; }
+    .sibling-card { background:rgba(22,33,62,0.7); border:1px solid rgba(201,168,76,0.14); border-radius:8px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.35); }
+    .sibling-card-header { padding:24px 24px 0; }
+    .sibling-role { font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+    .sibling-name { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); margin-bottom:4px; }
+    .sibling-dates { font-size:0.82rem; color:var(--text-body); }
+    .sibling-card-body { padding:16px 24px 24px; }
+    .sibling-card-body p { margin-bottom:0; font-size:0.93rem; }
+
+    /* Parents section */
+    .parents-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+    @media (max-width:600px) { .parents-grid { grid-template-columns:1fr; } }
+    .parent-card { background:rgba(22,33,62,0.5); border:1px solid rgba(201,168,76,0.1); border-radius:6px; padding:28px; }
+    .parent-role { font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .parent-name { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); margin-bottom:4px; }
+    .parent-dates { font-size:0.82rem; color:var(--text-body); margin-bottom:16px; }
+
+    .pull-quote { border-left:3px solid var(--gold); padding-left:20px; margin:28px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--parchment); line-height:1.5; }
+    .btn-primary { display:inline-block; padding:13px 34px; background:var(--gold); color:var(--dark); font-weight:600; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-primary:hover { background:var(--gold-light); color:var(--dark); transform:translateY(-3px); }
+    .btn-primary:active { transform:translateY(0); }
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html" class="active">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">The Bonaparte Dynasty</p>
+    <h1 class="page-title">Napoleon's <em>Family</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 80px; text-align:center;">
+    <p class="lead">Napoleon used family ties as a tool of statecraft. His brothers, sisters, and stepchildren were placed on the thrones of Europe or given positions of authority across the empire. He was devoted to his mother and tormented by his complex relationships with his two wives. Family was both his greatest strength and, at times, his greatest weakness.</p>
+  </div>
+
+  <!-- Parents -->
+  <div style="margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid rgba(201,168,76,0.1);">
+    <p class="section-heading" style="text-align:center;">His Parents</p>
+    <h2 style="font-size:2rem; color:var(--gold-light); text-align:center; margin-bottom:48px;">The Bonaparte Parents</h2>
+    <div class="parents-grid">
+      <div class="parent-card">
+        <div class="parent-role">Father</div>
+        <div class="parent-name">Carlo Buonaparte</div>
+        <div class="parent-dates">1746 &ndash; 1785</div>
+        <p>Carlo Buonaparte was a lawyer in Ajaccio who managed to obtain recognition of the family's noble Italian heritage, which entitled Napoleon and his brothers to scholarships to French military schools. He died of stomach cancer when Napoleon was 15. Napoleon rarely spoke of his father, but the early loss may have sharpened his fierce ambition.</p>
+        <p style="margin-bottom:0;">Carlo had initially supported the Corsican independence movement under Pasquale Paoli, but after France took control of Corsica he made peace with the new order and worked within the French system, a pragmatic move that benefited his children enormously.</p>
+      </div>
+      <div class="parent-card">
+        <div class="parent-role">Mother</div>
+        <div class="parent-name">Letizia Ramolino Bonaparte</div>
+        <div class="parent-dates">1750 &ndash; 1836</div>
+        <p>Letizia was the moral center of the Bonaparte family. Known as "Madame Mere" (Madame Mother), she was famous for her fierce character, her frugality, and her unsentimental practicality. She raised eight children in modest circumstances, surviving revolution, exile, and the deaths of children.</p>
+        <p>She never fully trusted Napoleon's good fortune, famously saving much of the money he gave her against the day things might go wrong. When things did go wrong, she outlived the empire by 15 years, dying in Rome in 1836 at the age of 85. She was a remarkable woman in her own right.</p>
+        <div class="pull-quote" style="font-size:1rem; margin-top:20px;">"Provided it lasts." (Her response when asked how she felt about her son becoming Emperor)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Josephine -->
+  <div class="wife-block">
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Josephine_beauharnais.jpg/600px-Josephine_beauharnais.jpg" alt="Portrait of Josephine de Beauharnais" loading="lazy">
+      </div>
+      <div class="portrait-caption">Portrait of Josephine de Beauharnais, Empress of the French. She was the great love of Napoleon's life.</div>
+    </div>
+    <div>
+      <p class="section-heading">First Wife</p>
+      <span class="wife-dates">Married 1796, Divorced 1809</span>
+      <h2 class="wife-title-name">Josephine de Beauharnais</h2>
+      <p class="wife-subtitle">Born Marie Josephe Rose Tascher de la Pagerie (1763-1814)</p>
+      <div class="divider"></div>
+      <p class="lead">Josephine was the great love of Napoleon's life, and their relationship was one of the most dramatic romances in European history. She was a widow from Martinique, six years older than Napoleon, with two children from her first marriage to the Vicomte de Beauharnais, who had been guillotined during the Terror.</p>
+      <p>Napoleon fell desperately in love with her in 1795. His early letters to her are among the most passionate in any language: "I wake up full of you. Your image and the memory of last night's intoxicating pleasures has left no rest to my senses." She was, at first, far less smitten with him. She accepted his marriage proposal largely out of financial necessity.</p>
+      <p>Their marriage was turbulent. Josephine was unfaithful to Napoleon during his Italian campaign, while he, far away, sent her frantic letters. When he discovered her infidelity on his return from Egypt, he was devastated, but he did not divorce her. The relationship deepened over time, and Josephine became a skilled political partner and beloved Empress.</p>
+      <p>The marriage's fatal flaw was that Josephine bore Napoleon no children. She had two from her first marriage (Eugene and Hortense) but none with Napoleon. As Napoleon's need for a dynastic heir became more urgent, he faced an impossible choice. In 1809, after 13 years of marriage, he divorced Josephine.</p>
+      <p>The divorce was formal but the emotional bond was never severed. Napoleon continued to write to Josephine and to care for her financially. When she died in May 1814, Napoleon was devastated. On Saint Helena, her name was among his last reported words.</p>
+      <div class="pull-quote">"Josephine! It is she who I truly love, but she is unfortunate; she will never know how much I loved her."</div>
+    </div>
+  </div>
+
+  <!-- Marie-Louise -->
+  <div class="wife-block reverse">
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Paul_Delaroche_-_Napoleon_Bonaparte.jpg/600px-Paul_Delaroche_-_Napoleon_Bonaparte.jpg" alt="Napoleon Bonaparte portrait by Paul Delaroche" loading="lazy">
+      </div>
+      <div class="portrait-caption">Napoleon Bonaparte in later years. Portrait by Paul Delaroche, painted from life descriptions after Napoleon's death.</div>
+    </div>
+    <div>
+      <p class="section-heading">Second Wife</p>
+      <span class="wife-dates">Married 1810</span>
+      <h2 class="wife-title-name">Marie-Louise of Austria</h2>
+      <p class="wife-subtitle">Archduchess of Austria (1791-1847)</p>
+      <div class="divider"></div>
+      <p class="lead">Napoleon's second marriage was a purely dynastic arrangement. After divorcing Josephine, Napoleon needed a royal wife from a major European dynasty who could give him an heir and legitimize his dynasty in the eyes of Europe's old ruling families. He chose Marie-Louise of Austria, daughter of Emperor Francis I.</p>
+      <p>The match was ironic to a degree that contemporary observers did not miss. Marie-Louise was the grandniece of Marie Antoinette, whose execution by the Revolution Napoleon had witnessed. She was also the daughter of the Emperor Napoleon had twice defeated in war. The Habsburgs who agreed to the marriage were doing so out of political necessity, not affection.</p>
+      <p>Marie-Louise was 18 and Napoleon was 40 when they married in April 1810. Against expectations, the marriage was apparently happy in its early years. Napoleon was attentive and affectionate, and Marie-Louise seems to have genuinely liked him. In March 1811 she gave birth to the longed-for son, Napoleon-Francois-Charles-Joseph, whom Napoleon immediately named King of Rome.</p>
+      <p>When Napoleon was exiled to Elba in 1814, Marie-Louise did not follow him. She was kept away from him by the allied powers and by her father's government. She took an Austrian general, Adam von Neipperg, as her companion and later her husband after Napoleon's death. She was made Duchess of Parma and ruled the duchy until her death in 1847.</p>
+    </div>
+  </div>
+
+  <!-- His son -->
+  <div style="margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid rgba(201,168,76,0.1);">
+    <p class="section-heading" style="text-align:center;">His Son</p>
+    <h2 style="font-size:2rem; color:var(--gold-light); text-align:center; margin-bottom:48px;">Napoleon II, King of Rome</h2>
+    <div style="max-width:760px; margin:0 auto;">
+      <p class="lead">Napoleon-Francois-Charles-Joseph Bonaparte was born on March 20, 1811. From the moment of his birth, Napoleon declared him King of Rome, a title symbolizing the intended universal dominion of the French Empire. The birth was greeted with 101 cannon shots in Paris, signaling that the heir was a boy.</p>
+      <p>Napoleon doted on his son. He called him "the little king" and spent more time with him than his demanding schedule normally permitted. But father and son were separated when Napoleon was sent into exile in 1814, and they never saw each other again.</p>
+      <p>After Napoleon's defeat, the child was taken to Vienna by his mother and raised at the Austrian court under the name Franz, Duke of Reichstadt. His grandfather, Emperor Francis I of Austria, saw to it that he was kept away from French politics and French influence. He grew into a sensitive, intelligent young man who was deeply aware of his origins but had no power to act on them.</p>
+      <p>He died of tuberculosis on July 22, 1832, at the age of 21, in the Schonbrunn Palace in Vienna. He had never ruled anything and had spent his short life as a gilded prisoner of the Habsburg court. Napoleon himself died never knowing whether his son would carry on his legacy. The answer was no.</p>
+    </div>
+  </div>
+
+  <!-- Siblings -->
+  <div>
+    <p class="section-heading" style="text-align:center;">His Siblings</p>
+    <h2 style="font-size:2rem; color:var(--gold-light); text-align:center; margin-bottom:48px;">The Bonaparte Brothers and Sisters</h2>
+    <div class="siblings-grid">
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Elder Brother</div>
+          <div class="sibling-name">Joseph Bonaparte</div>
+          <div class="sibling-dates">1768 &ndash; 1844</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>Napoleon's eldest brother was made King of Naples in 1806 and then King of Spain in 1808. Joseph was an amiable, cultured man who was entirely out of his depth as a monarch. In Spain, he was deeply unpopular and was almost entirely dependent on French military power to maintain his position. He fled Spain in 1813 and never returned. After Napoleon's fall he lived in the United States for many years under the name Count de Survilliers.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Brother</div>
+          <div class="sibling-name">Lucien Bonaparte</div>
+          <div class="sibling-dates">1775 &ndash; 1840</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>Lucien was the most politically gifted of the siblings. As President of the Council of Five Hundred, he played a critical role in the coup of 18 Brumaire that brought Napoleon to power. However, he and Napoleon quarreled bitterly over his refusal to divorce his second wife, whom Napoleon considered beneath the family's new status. They were estranged for most of the Empire and Lucien never held a major position. He lived in Rome under papal protection and later in England.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Brother, King of Holland</div>
+          <div class="sibling-name">Louis Bonaparte</div>
+          <div class="sibling-dates">1778 &ndash; 1846</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>Louis was made King of Holland in 1806. Unlike his brother Joseph, Louis took his duties to his adopted country seriously, to Napoleon's irritation. He refused to enforce the Continental System in ways that would have ruined Dutch trade, arguing that he was King of Holland, not France. Napoleon eventually forced him to abdicate in 1810 and annexed Holland directly to France. Louis was the father of Napoleon III, who would later rule France as Emperor from 1852 to 1870.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Brother, King of Westphalia</div>
+          <div class="sibling-name">Jerome Bonaparte</div>
+          <div class="sibling-dates">1784 &ndash; 1860</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>The youngest Bonaparte brother was made King of Westphalia in 1807. He was known for his extravagance and his love of pleasure. Napoleon repeatedly scolded him in letters for his expensive lifestyle and his failure to live within his means. Jerome commanded a corps during the Russian campaign of 1812 and failed to carry out his orders effectively. After Napoleon's fall he lived in exile in various European countries. He outlived all his siblings and died in 1860, the last of Napoleon's brothers.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Sister, Grand Duchess of Tuscany</div>
+          <div class="sibling-name">Elisa Bonaparte</div>
+          <div class="sibling-dates">1777 &ndash; 1820</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>The most intellectually able of Napoleon's sisters, Elisa was made Princess of Lucca and Piombino in 1805 and Grand Duchess of Tuscany in 1809. She proved to be an effective ruler, promoting trade, education, and the arts. She took a genuine interest in government and was one of the few members of the family who actually governed well. She died in 1820, a year before her brother.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Sister</div>
+          <div class="sibling-name">Pauline Bonaparte</div>
+          <div class="sibling-dates">1780 &ndash; 1825</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>Pauline was famous throughout Europe for her beauty and was considered one of the great beauties of the age. She married General Leclerc, who died of yellow fever in Haiti, and then married the Italian Prince Camillo Borghese. She is immortalized in Canova's famous marble sculpture of her reclining as Venus Victrix, one of the most celebrated works of the Neoclassical period. Of all Napoleon's siblings, Pauline was the most loyal to him during his exile. She visited him on Elba and tried to visit him on Saint Helena.</p>
+        </div>
+      </div>
+      <div class="sibling-card">
+        <div class="sibling-card-header">
+          <div class="sibling-role">Sister, Queen of Naples</div>
+          <div class="sibling-name">Caroline Bonaparte</div>
+          <div class="sibling-dates">1782 &ndash; 1839</div>
+        </div>
+        <div class="sibling-card-body">
+          <p>Caroline married Marshal Joachim Murat, one of Napoleon's most flamboyant cavalry commanders. Together they became King and Queen of Naples in 1808. Caroline was ambitious, intelligent, and ruthless. She worked to undermine her husband's loyalty to Napoleon when she calculated that French power was declining, and Murat eventually made a disastrous attempt to preserve his throne by switching sides. He was captured and shot in 1815. Caroline lived in exile in Austria under a false name until her death in 1839.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:64px 0 20px;">
+    <a href="legacy.html" class="btn-primary">Discover His Legacy &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="wars.html">Wars</a>
+    <a href="battles.html">Battles</a>
+    <a href="empire.html">The Empire</a>
+    <a href="legacy.html">Legacy</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>

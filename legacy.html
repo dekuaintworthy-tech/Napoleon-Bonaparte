@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - His Legacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/800px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg'); background-size:cover; background-position:center 20%; filter:brightness(0.22) sepia(0.45); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1100px; margin:0 auto; padding:88px 24px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px 0; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+    .legacy-block {
+      display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;
+      margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid rgba(201,168,76,0.1);
+    }
+    .legacy-block:last-child { border-bottom:none; }
+    @media (max-width:768px) { .legacy-block { grid-template-columns:1fr; gap:40px; } }
+    .legacy-block.reverse { direction:rtl; }
+    .legacy-block.reverse > * { direction:ltr; }
+    @media (max-width:768px) { .legacy-block.reverse { direction:ltr; } }
+    .legacy-label { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+    .legacy-title { font-size:2rem; color:var(--gold-light); margin-bottom:20px; }
+    .portrait-wrap { border-radius:6px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.5); }
+    .portrait-wrap img { width:100%; display:block; filter:brightness(0.82) sepia(0.18); transition:filter 0.4s ease; }
+    .portrait-wrap:hover img { filter:brightness(0.92) sepia(0.06); }
+    .portrait-caption { font-size:0.75rem; color:rgba(245,240,232,0.42); font-style:italic; margin-top:10px; }
+    .stat-band {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+      background:rgba(10,10,20,0.6); border:1px solid rgba(201,168,76,0.12);
+      border-radius:8px; padding:32px; margin-bottom:64px;
+    }
+    @media (max-width:640px) { .stat-band { grid-template-columns:repeat(2,1fr); } }
+    .stat-item { text-align:center; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--gold); font-weight:700; line-height:1.1; }
+    .stat-lbl { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-body); margin-top:6px; line-height:1.4; }
+    .myth-box { background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.18); border-radius:6px; overflow:hidden; }
+    .myth-box-header { background:rgba(201,168,76,0.08); padding:16px 24px; border-bottom:1px solid rgba(201,168,76,0.12); }
+    .myth-box-header h3 { font-size:1rem; color:var(--gold); letter-spacing:0.05em; }
+    .myth-box-body { padding:20px 24px; }
+    .myth-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media (max-width:640px) { .myth-row { grid-template-columns:1fr; } }
+    .myth-col h4 { font-family:'Source Sans 3',sans-serif; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px; }
+    .myth-col.red h4 { color:#D97070; }
+    .myth-col.green h4 { color:#8BC878; }
+    .myth-col p { margin:0; font-size:0.93rem; color:var(--parchment); }
+    .pull-quote { border-left:3px solid var(--gold); padding-left:20px; margin:28px 0; font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--parchment); line-height:1.5; }
+    ul.plain-list { list-style:none; }
+    ul.plain-list li { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.07); color:var(--text-body); font-size:0.97rem; }
+    ul.plain-list li::before { content:'&#9654;'; color:var(--gold); font-size:0.6rem; margin-top:6px; flex-shrink:0; }
+    ul.plain-list li:last-child { border-bottom:none; }
+    .quote-full { background:var(--dark); border-top:1px solid rgba(201,168,76,0.1); border-bottom:1px solid rgba(201,168,76,0.1); padding:64px 24px; text-align:center; margin-bottom:0; }
+    blockquote { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,2.5vw,2rem); font-style:italic; color:var(--parchment); max-width:800px; margin:0 auto; line-height:1.55; }
+    blockquote cite { display:block; margin-top:24px; font-size:0.8rem; font-style:normal; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); }
+    .btn-primary { display:inline-block; padding:13px 34px; background:var(--gold); color:var(--dark); font-weight:600; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-primary:hover { background:var(--gold-light); color:var(--dark); transform:translateY(-3px); }
+    .btn-primary:active { transform:translateY(0); }
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html" class="active">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Historical Impact</p>
+    <h1 class="page-title">Napoleon's <em>Legacy</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 80px; text-align:center;">
+    <p class="lead">Napoleon Bonaparte died on a remote Atlantic island in 1821. Two centuries later, his influence is still visible in the legal systems of dozens of countries, in the military doctrine taught at West Point and Sandhurst, in the political borders of Europe, and in the culture of France itself. Few individuals in history have shaped the modern world more profoundly.</p>
+  </div>
+
+  <!-- Impact numbers -->
+  <div class="stat-band">
+    <div class="stat-item">
+      <div class="stat-num">70+</div>
+      <div class="stat-lbl">Countries with Napoleonic-influenced legal systems</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-lbl">Years the Napoleonic Code has been in continuous use</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">60+</div>
+      <div class="stat-lbl">Battles won; tactics still studied at military academies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-lbl">Emperor who changed the world's legal map forever</div>
+    </div>
+  </div>
+
+  <!-- Legal Legacy -->
+  <div class="legacy-block">
+    <div>
+      <div class="legacy-label">Legal Legacy</div>
+      <h2 class="legacy-title">The World's Most Influential Legal Document</h2>
+      <div class="divider"></div>
+      <p class="lead">When legal historians discuss Napoleon's most enduring contribution to civilization, they almost universally point to the Napoleonic Code of 1804. Napoleon himself, on Saint Helena, predicted that it would outlast his military victories. He was right.</p>
+      <p>The Code introduced principles that we now take for granted in any modern legal system: all citizens are equal before the law, regardless of birth. Property rights are protected and clearly defined. Religious belief is a private matter, protected by the state. Feudal obligations and serfdom are abolished. A man may choose his own profession and his own religion.</p>
+      <p>These principles seem obvious today. In 1804, they were revolutionary. The Code was exported with the French armies across Europe and was introduced in Belgium, the Netherlands, Italy, Spain, Portugal, and much of Germany. When Napoleon fell, many of these countries kept the Code, recognizing its superiority to their previous patchwork of feudal laws.</p>
+      <p>Through European colonialism, the Code spread further. Louisiana, Quebec, and large parts of the Caribbean retain legal systems based on Napoleonic law. Much of Latin America's civil law tradition traces its roots to the Code. The same is true of Romania, parts of the Middle East, and many countries in Africa.</p>
+      <div class="pull-quote">"My glory is not to have won forty battles; for Waterloo's defeat will destroy the memory of as many victories. But what nothing will destroy, what will live eternally, is my Civil Code."</div>
+      <ul class="plain-list">
+        <li>France: still the foundation of civil law</li>
+        <li>Belgium and Luxembourg: direct inheritance of the Code</li>
+        <li>Louisiana (USA): hybrid common law and Napoleonic civil law</li>
+        <li>Quebec (Canada): civil law system based on the Code</li>
+        <li>Italy, Spain, Portugal: major influence on civil codes</li>
+        <li>Romania, Poland: adopted versions of the Code</li>
+        <li>Many Latin American countries: civil codes modeled on Napoleon's</li>
+      </ul>
+    </div>
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/578px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg" alt="Napoleon on His Imperial Throne by Ingres" loading="lazy">
+      </div>
+      <div class="portrait-caption">Napoleon on His Imperial Throne, 1806. Ingres. The image of supreme authority under which the Code was promulgated.</div>
+    </div>
+  </div>
+
+  <!-- Military Legacy -->
+  <div class="legacy-block reverse">
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/600px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" alt="Napoleon Crossing the Alps" loading="lazy">
+      </div>
+      <div class="portrait-caption">Napoleon Crossing the Alps by David. The image of military genius that inspired generations of commanders.</div>
+    </div>
+    <div>
+      <div class="legacy-label">Military Legacy</div>
+      <h2 class="legacy-title">The Transformation of Warfare</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon transformed the art of war. The methods he developed, the corps system, the use of massed artillery, the strategic central position, the emphasis on speed and decisive battle, formed the basis of military thinking for over a century after his death.</p>
+      <p>The corps system was Napoleon's most important structural innovation. Instead of a single, rigid army, he organized his forces into self-contained corps of 20,000 to 30,000 men, each with its own infantry, cavalry, and artillery. Each corps could operate independently, live off the land, and fight its own battle until the rest of the army arrived. This gave Napoleon a flexibility and speed that his enemies could not match.</p>
+      <p>His use of artillery was revolutionary. He massed his guns to create a "grand battery" that would smash a section of the enemy line before committing his infantry. At Wagram in 1809, he assembled a battery of 102 guns to break the Austrian center. This concentration of firepower at the decisive point became a principle of military doctrine that survived well into the 20th century.</p>
+      <p>Napoleon's campaigns are still studied at every major military academy in the world. The United States Military Academy at West Point has taught Napoleonic military theory since its founding. His maxims on war, collected and published after his death, have been read by commanders from the American Civil War to the present day.</p>
+      <ul class="plain-list">
+        <li>Corps system: the basis of all modern army organization</li>
+        <li>Massed artillery: "God fights on the side with the best artillery"</li>
+        <li>Speed of movement: live off the land, move faster than the enemy expects</li>
+        <li>The central position: defeat divided enemies in detail before they can unite</li>
+        <li>His campaigns studied at West Point, Sandhurst, St-Cyr, and others</li>
+        <li>Clausewitz's "On War," the bible of modern strategy, written in direct response to Napoleon</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Nationalism -->
+  <div class="legacy-block">
+    <div>
+      <div class="legacy-label">Political Legacy</div>
+      <h2 class="legacy-title">The Spread of Nationalism</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon's most paradoxical legacy may be the spread of nationalism across Europe. He did not intend it, but the resistance to French domination that his conquests provoked helped awaken the nationalist movements that would reshape the continent throughout the 19th century.</p>
+      <p>When Napoleon reorganized Germany, dismantling the Holy Roman Empire and creating the Confederation of the Rhine, he inadvertently created the conditions for German national consciousness to develop. The humiliation of Prussia at Jena and the subsequent reforms, including the creation of a citizen army based on patriotic service rather than mercenary obligation, planted the seeds of German nationalism that would eventually unify the country under Bismarck.</p>
+      <p>In Spain, the popular uprising against French rule, the guerrilla war that Napoleon called his "Spanish Ulcer," is often identified as one of the first modern nationalist movements, a people's war in which ordinary men and women fought for their homeland rather than for a king or a dynasty.</p>
+      <p>In Italy, the Napoleonic reorganization of the peninsula, which swept away dozens of petty states and introduced the Code, modern administration, and the concept of equal citizenship, created the Italian national consciousness that would lead to unification in the 1860s. The Italian revolutionaries of the Risorgimento saw Napoleon as a forerunner of Italian unity.</p>
+      <p>Even in France itself, Napoleon transformed the relationship between the citizen and the state. The concept of the nation as a community of equal citizens, which Napoleon embodied and spread, is the foundation of modern democratic politics.</p>
+    </div>
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/600px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg" alt="Portrait of Napoleon in His Study" loading="lazy">
+      </div>
+      <div class="portrait-caption">Napoleon in His Study at the Tuileries, 1812. The administrator whose reforms spread across a continent.</div>
+    </div>
+  </div>
+
+  <!-- The Height Myth -->
+  <div class="legacy-block reverse">
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/800px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon" loading="lazy">
+      </div>
+      <div class="portrait-caption">The Coronation of Napoleon, 1807. In this grand painting Napoleon is shown at his full, dignified height.</div>
+    </div>
+    <div>
+      <div class="legacy-label">Setting the Record Straight</div>
+      <h2 class="legacy-title">The Height Myth: Napoleon Was Not Short</h2>
+      <div class="divider"></div>
+      <p class="lead">One of the most persistent myths in all of history is that Napoleon Bonaparte was unusually short. He was not. The claim is based on a simple measurement confusion between French and British units, amplified by British wartime propaganda.</p>
+      <p>Napoleon's height was recorded as 5 pieds 2 pouces in French imperial units. However, a French pied and a British foot are not the same. Converting correctly, Napoleon stood approximately 5 feet 6 inches to 5 feet 7 inches in English measure (168-170 cm). This was perfectly average, or even slightly above average, for a French man of his era.</p>
+      <p>The confusion arose because British propagandists, notably the caricaturist James Gillray, portrayed Napoleon as tiny in cartoons designed to mock and diminish him. These caricatures were enormously popular and widely distributed. They planted the image of a small, furiously ambitious man in the British public consciousness. The myth grew from there.</p>
+      <p>Another contributing factor was Napoleon's nickname among his troops: "le petit caporal" (the little corporal). This was an affectionate title referring to his habit of fraternizing with common soldiers, not a description of his physical stature. In French, "petit" can also mean something like "dear" or "our own."</p>
+      <p>Napoleon's Imperial Guard, the elite soldiers who surrounded him constantly, had a minimum height requirement of 5 feet 9 inches (175 cm). Standing among his Guards, Napoleon did appear relatively short, and visitors to court who saw him in this context may have reinforced the impression. But compared to the average French or European man of 1800, he was of normal height.</p>
+
+      <div class="myth-box" style="margin-top:24px;">
+        <div class="myth-box-header">
+          <h3>The Height in Numbers</h3>
+        </div>
+        <div class="myth-box-body">
+          <div class="myth-row">
+            <div class="myth-col red">
+              <h4>The Myth</h4>
+              <p>5 ft 2 in (157 cm). Claimed from a careless conversion of French units.</p>
+            </div>
+            <div class="myth-col green">
+              <h4>The Reality</h4>
+              <p>5 ft 6 in to 5 ft 7 in (168-170 cm). Average to slightly above average for his era and country.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cultural Legacy -->
+  <div class="legacy-block">
+    <div>
+      <div class="legacy-label">Cultural Legacy</div>
+      <h2 class="legacy-title">Art, Literature, and Culture</h2>
+      <div class="divider"></div>
+      <p class="lead">Napoleon's impact on culture was as powerful as his impact on law and politics. He was not merely a patron of the arts; he understood the power of images and narratives to shape history, and he consciously used art as a tool of statecraft.</p>
+      <p>He recruited the greatest painters of his age, above all Jacques-Louis David, to create the visual record of his reign. David's paintings, including the Coronation (1807), Napoleon Crossing the Alps (1801-1805), and the Distribution of the Eagles (1810), created the iconic images of Napoleon that still define how we picture him today. These were not documentary paintings; they were carefully staged propaganda images designed to convey specific political messages.</p>
+      <p>Napoleon's story became an obsession for 19th-century artists and writers. Beethoven originally dedicated his Third Symphony (the "Eroica") to Napoleon, only to tear out the dedication when Napoleon declared himself Emperor. Stendhal served in Napoleon's army and devoted much of his literary career to understanding what Napoleon represented. Tolstoy's "War and Peace," arguably the greatest novel ever written, is fundamentally about Napoleon's Russian campaign. Victor Hugo, Balzac, Byron, Heine, and countless other writers of the 19th century were shaped by the Napoleonic experience.</p>
+      <p>In France, Napoleon remains the most surveyed historical figure. Hundreds of thousands of books have been written about him. The debate about his legacy, whether he was a force for progress or a megalomaniacal warmonger, continues to this day with undiminished intensity.</p>
+      <ul class="plain-list">
+        <li>Jacques-Louis David created the defining visual record of the Empire</li>
+        <li>Beethoven's "Eroica" Symphony: initially conceived as a tribute to Napoleon</li>
+        <li>Tolstoy's "War and Peace": the greatest literary response to Napoleon</li>
+        <li>Arc de Triomphe: still stands in Paris as his monument</li>
+        <li>Les Invalides: his tomb draws visitors from around the world</li>
+        <li>More books written about Napoleon than any figure except Jesus and Julius Caesar</li>
+      </ul>
+    </div>
+    <div>
+      <div class="portrait-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/800px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg" alt="Napoleon on the Battlefield of Eylau by Gros" loading="lazy">
+      </div>
+      <div class="portrait-caption">Napoleon on the Battlefield of Eylau by Gros, 1808. One of the defining images of Napoleon as a compassionate commander.</div>
+    </div>
+  </div>
+</div>
+
+<div class="quote-full">
+  <blockquote>
+    "Never interrupt your enemy when he is making a mistake."
+    <cite>Napoleon Bonaparte</cite>
+  </blockquote>
+</div>
+
+<div class="wrap" style="padding-top:64px; text-align:center;">
+  <a href="gallery.html" class="btn-primary">View the Portrait Gallery &rarr;</a>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="wars.html">Wars</a>
+    <a href="battles.html">Battles</a>
+    <a href="empire.html">The Empire</a>
+    <a href="family.html">Family</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>

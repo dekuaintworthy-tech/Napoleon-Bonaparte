@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napoleon Bonaparte - Major Battles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#1A1A2E; --bg-mid:#16213E; --gold:#C9A84C; --gold-light:#F0D080; --parchment:#F5F0E8; --text-body:#C8B99A; --dark:#0D0D1A; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Source Sans 3',sans-serif; background-color:var(--bg); color:var(--parchment); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; letter-spacing:-0.02em; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { color:var(--gold-light); }
+    nav { position:sticky; top:0; z-index:100; background:rgba(10,10,20,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.2); padding:0 32px; display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+    .nav-logo:hover { color:var(--gold-light); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--gold); }
+    .nav-links a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .nav-toggle { display:none; background:none; border:none; cursor:pointer; color:var(--gold); font-size:1.4rem; }
+    @media (max-width:900px) {
+      .nav-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,10,20,0.98); flex-direction:column; padding:24px 32px; gap:16px; border-bottom:1px solid rgba(201,168,76,0.2); }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:0.95rem; }
+    }
+    .page-hero { position:relative; height:50vh; min-height:360px; display:flex; align-items:flex-end; padding-bottom:56px; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Bataille_d%27Austerlitz.jpg/1280px-Bataille_d%27Austerlitz.jpg'); background-size:cover; background-position:center 40%; filter:brightness(0.25) sepia(0.4); }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,20,0.95) 0%, rgba(10,10,20,0.3) 60%, rgba(10,10,20,0.55) 100%); }
+    .page-hero-content { position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:0 24px; width:100%; }
+    .page-eyebrow { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .page-title { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; color:var(--parchment); letter-spacing:-0.03em; }
+    .page-title em { color:var(--gold-light); font-style:normal; }
+    .wrap { max-width:1100px; margin:0 auto; padding:88px 24px; }
+    .divider { width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px 0; }
+    p { color:var(--text-body); margin-bottom:18px; font-size:1.02rem; }
+    .lead { font-size:1.15rem; color:var(--parchment); line-height:1.7; margin-bottom:24px; }
+    .battle-card {
+      background:rgba(22,33,62,0.7); border:1px solid rgba(201,168,76,0.14);
+      border-radius:8px; overflow:hidden; margin-bottom:64px;
+      box-shadow:0 2px 12px rgba(0,0,0,0.4);
+    }
+    .battle-card-inner { display:grid; grid-template-columns:380px 1fr; }
+    @media (max-width:900px) { .battle-card-inner { grid-template-columns:1fr; } }
+    .battle-img-side { position:relative; overflow:hidden; min-height:360px; }
+    .battle-img-side img { width:100%; height:100%; object-fit:cover; filter:brightness(0.8) sepia(0.2); display:block; }
+    .battle-img-overlay { position:absolute; inset:0; background:linear-gradient(to right, transparent 60%, rgba(22,33,62,0.6) 100%); }
+    @media (max-width:900px) { .battle-img-overlay { background:linear-gradient(to top, rgba(10,10,20,0.7) 0%, transparent 50%); } }
+    .battle-img-caption { position:absolute; bottom:12px; left:16px; right:16px; font-size:0.75rem; color:rgba(245,240,232,0.55); font-style:italic; }
+    .battle-text { padding:40px 40px; display:flex; flex-direction:column; justify-content:center; }
+    @media (max-width:640px) { .battle-text { padding:28px 24px; } }
+    .battle-meta { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+    .meta-chip { display:inline-block; padding:3px 12px; border-radius:2px; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; }
+    .chip-date { border:1px solid rgba(201,168,76,0.35); color:var(--gold); }
+    .chip-location { border:1px solid rgba(201,168,76,0.2); color:var(--text-body); }
+    .chip-victory { background:rgba(100,180,80,0.12); border:1px solid rgba(100,180,80,0.28); color:#8BC878; }
+    .chip-defeat { background:rgba(200,80,80,0.1); border:1px solid rgba(200,80,80,0.22); color:#D97070; }
+    .chip-draw { background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); color:var(--gold); }
+    .battle-title { font-size:2rem; color:var(--gold-light); margin-bottom:8px; }
+    .battle-subtitle { font-size:0.95rem; color:var(--text-body); font-style:italic; margin-bottom:20px; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; background:rgba(10,10,20,0.4); border-radius:6px; padding:20px; margin:24px 0; }
+    .stat-item { text-align:center; }
+    .stat-val { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); font-weight:700; }
+    .stat-lbl { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-body); margin-top:4px; }
+    .significance { background:rgba(201,168,76,0.05); border-left:3px solid var(--gold); padding:16px 20px; border-radius:0 4px 4px 0; margin-top:16px; }
+    .significance-label { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+    .significance p { margin:0; font-size:0.95rem; color:var(--parchment); }
+    .btn-primary { display:inline-block; padding:13px 34px; background:var(--gold); color:var(--dark); font-weight:600; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-primary:hover { background:var(--gold-light); color:var(--dark); transform:translateY(-3px); }
+    .btn-primary:active { transform:translateY(0); }
+    footer { background:var(--dark); border-top:1px solid rgba(201,168,76,0.15); padding:56px 24px; text-align:center; color:var(--text-body); font-size:0.875rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:16px; }
+    .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .footer-links a { color:var(--text-body); font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .footer-links a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Napoleon I</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="life.html">His Life</a></li>
+    <li><a href="wars.html">Wars</a></li>
+    <li><a href="battles.html" class="active">Battles</a></li>
+    <li><a href="empire.html">The Empire</a></li>
+    <li><a href="family.html">Family</a></li>
+    <li><a href="legacy.html">Legacy</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Military Genius</p>
+    <h1 class="page-title">Napoleon's <em>Greatest Battles</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="max-width:760px; margin:0 auto 80px; text-align:center;">
+    <p class="lead">Napoleon Bonaparte fought in over 70 battles during his military career and won more than 60 of them. He is widely regarded as one of the greatest military commanders in history. His victories were achieved through speed of movement, concentration of force at the decisive point, and an unmatched ability to read terrain and exploit the enemy's mistakes. Here are eight battles that defined his career.</p>
+  </div>
+
+  <!-- Battle 1: Toulon -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/600px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" alt="Napoleon Crossing the Alps" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">Napoleon Bonaparte as commander during the Revolutionary period.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">September 1793</span>
+          <span class="meta-chip chip-location">Toulon, France</span>
+          <span class="meta-chip chip-victory">French Victory</span>
+        </div>
+        <h2 class="battle-title">Siege of Toulon</h2>
+        <p class="battle-subtitle">The battle that launched a legend</p>
+        <p>Toulon was the Mediterranean naval base where a royalist uprising had called in British and Spanish forces. The allies held the city and the surrounding hills. Napoleon, then a captain, was given command of the besieging artillery when the previous commander was wounded.</p>
+        <p>Napoleon identified the key: the fort he called "Little Gibraltar" on the promontory of Eguillette, which dominated the harbor. If the French held that position, the allied fleet would be forced to leave or risk being destroyed. After weeks of argument with senior officers, Napoleon was allowed to carry out his plan. On the night of December 17, a French assault stormed the fort in the teeth of heavy fire. Napoleon himself was bayoneted in the thigh during the attack.</p>
+        <p>The fort fell. The allied fleet immediately evacuated the harbor. The British burned as many French ships as they could before leaving. Toulon surrendered two days later. Napoleon was promoted to brigadier general. He was 24 years old.</p>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Toulon was Napoleon's public debut as a military commander. His bold, analytical approach to the problem and his willingness to personally lead under fire brought him to the attention of the Directory. Without Toulon, there would have been no Italy, no Egypt, no Empire.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 2: Marengo -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/600px-Jacques-Louis_David_-_Portrait_of_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg" alt="Portrait of Napoleon as First Consul" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">Napoleon Bonaparte as First Consul, around the time of Marengo.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">June 14, 1800</span>
+          <span class="meta-chip chip-location">Marengo, northern Italy</span>
+          <span class="meta-chip chip-victory">French Victory</span>
+        </div>
+        <h2 class="battle-title">Battle of Marengo</h2>
+        <p class="battle-subtitle">Victory snatched from the jaws of defeat</p>
+        <p>Marengo was the battle that nearly destroyed Napoleon before the Empire had even begun. Napoleon had crossed the Alps through the Great St. Bernard Pass with his reserve army, intending to surprise the Austrian forces in northern Italy. He found them at Marengo on June 14, 1800.</p>
+        <p>The battle began badly for the French. Outnumbered and with many of his divisions scattered across the countryside, Napoleon was being pushed back. By early afternoon, the Austrian commander General Melas believed the battle was won and left the field. But Napoleon had sent urgent orders calling back every available unit.</p>
+        <p>General Desaix arrived with his division in the early evening. Napoleon launched an immediate counterattack. The surprised Austrians, who thought the battle was over, were thrown into confusion. A cavalry charge by General Kellermann caught them at the worst possible moment. The Austrian army collapsed. Desaix was killed at the moment of victory.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">28,000</div><div class="stat-lbl">French troops</div></div>
+          <div class="stat-item"><div class="stat-val">31,000</div><div class="stat-lbl">Austrian troops</div></div>
+          <div class="stat-item"><div class="stat-val">9,400</div><div class="stat-lbl">Austrian casualties</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Marengo secured Napoleon's political position as First Consul and ended Austrian power in northern Italy. It demonstrated his ability to recover from a losing position through aggressive counterattack and the rapid commitment of reserves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 3: Austerlitz -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Bataille_d%27Austerlitz.jpg/600px-Bataille_d%27Austerlitz.jpg" alt="Battle of Austerlitz" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">The Battle of Austerlitz, December 2, 1805. Painted by Francois Gerard.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">December 2, 1805</span>
+          <span class="meta-chip chip-location">Moravia (Czech Republic)</span>
+          <span class="meta-chip chip-victory">French Victory</span>
+        </div>
+        <h2 class="battle-title">Battle of Austerlitz</h2>
+        <p class="battle-subtitle">Napoleon's greatest victory</p>
+        <p>Austerlitz is widely regarded as Napoleon's masterpiece and one of the greatest tactical victories in military history. It took place on December 2, 1805, the first anniversary of his coronation.</p>
+        <p>Napoleon deliberately positioned his forces to look weak on his right flank, inviting the allied commanders, Emperor Francis II of Austria and Tsar Alexander I of Russia, to attack there and cut off his line of retreat. Both emperors took the bait and stripped troops from the strategically vital Pratzen Heights to reinforce their left wing.</p>
+        <p>At dawn, as the allied army crossed the frozen Pratzen plateau, Napoleon launched Marshal Soult's corps directly at the thinly held Heights. Soult's men took the position in less than twenty minutes. The French then pivoted to crush the allied forces below. The allied army was split in two. Napoleon drove part of it onto the frozen Satschan ponds, and ordered artillery to break the ice. Thousands drowned.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">68,000</div><div class="stat-lbl">French troops</div></div>
+          <div class="stat-item"><div class="stat-val">85,000</div><div class="stat-lbl">Allied troops</div></div>
+          <div class="stat-item"><div class="stat-val">36,000</div><div class="stat-lbl">Allied casualties</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Austerlitz ended the War of the Third Coalition, dissolved the Holy Roman Empire, and established French hegemony over central Europe. It confirmed Napoleon as the dominant military figure of his age and remains a case study in military academies worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 4: Jena -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg/600px-Gros_-_Napoleon_on_the_Battlefield_of_Eylau.jpg" alt="Napoleon on the Battlefield of Eylau" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">Napoleon on the Battlefield of Eylau by Antoine-Jean Gros. Painted to commemorate the German campaigns.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">October 14, 1806</span>
+          <span class="meta-chip chip-location">Jena and Auerstedt, Prussia</span>
+          <span class="meta-chip chip-victory">French Victory</span>
+        </div>
+        <h2 class="battle-title">Battle of Jena</h2>
+        <p class="battle-subtitle">The destruction of Prussian military power</p>
+        <p>The twin battles of Jena and Auerstedt, fought simultaneously on October 14, 1806, were among the most one-sided victories of the Napoleonic era. They destroyed the Prussian army, considered one of the finest in Europe, in a single day.</p>
+        <p>At Jena, Napoleon with 96,000 men faced the main Prussian force of about 53,000 under Prince Friedrich Ludwig of Hohenlohe. Napoleon attacked methodically, outflanking and enveloping the Prussians. At Auerstedt, Marshal Davout with only 26,000 men encountered the main Prussian army of 50,000 under the Duke of Brunswick. In one of the most remarkable engagements in military history, Davout defeated them, killing the Duke and routing the entire force.</p>
+        <p>Within three weeks, Napoleon entered Berlin in triumph. Prussian fortresses surrendered without firing a shot. The Prussian military, built on the legacy of Frederick the Great, simply ceased to exist as a fighting force.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">1 day</div><div class="stat-lbl">Duration</div></div>
+          <div class="stat-item"><div class="stat-val">50,000</div><div class="stat-lbl">Prussian casualties</div></div>
+          <div class="stat-item"><div class="stat-val">3 weeks</div><div class="stat-lbl">To capture Berlin</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Jena-Auerstedt shocked Europe. The army that Frederick the Great had made the terror of the continent had been destroyed in a single day. It demonstrated that Napoleon's corps system, with its emphasis on speed and independent action, had no equal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 5: Borodino -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg/450px-Jean-Auguste-Dominique_Ingres_-_Napoleon_on_his_Imperial_throne.jpg" alt="Napoleon on His Imperial Throne" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">Napoleon at the height of his power, shortly before the Russian campaign.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">September 7, 1812</span>
+          <span class="meta-chip chip-location">Borodino, Russia</span>
+          <span class="meta-chip chip-draw">Tactical Draw</span>
+        </div>
+        <h2 class="battle-title">Battle of Borodino</h2>
+        <p class="battle-subtitle">The bloodiest day of the Napoleonic Wars</p>
+        <p>Borodino was the largest and bloodiest single engagement of the entire Napoleonic Wars. After weeks of fruitless pursuit across the Russian steppe, Napoleon finally brought the Russian army under General Kutuzov to battle at the village of Borodino, roughly 70 miles west of Moscow.</p>
+        <p>The battle was a frontal assault on an entrenched Russian position. Napoleon rejected suggestions to use his cavalry to outflank the Russian line, insisting instead on a series of direct attacks. The fighting was ferocious. The central position, the Great Redoubt, changed hands multiple times. Marshal Ney, commanding the French center, was unhorsed three times. By evening, the French held most of the Russian positions, but at enormous cost.</p>
+        <p>Napoleon refused to commit his Old Guard, the 20,000 elite veterans that might have turned a tactical success into a decisive victory. Sick with a cold and unsure of his position so far from France, he kept them in reserve. The Russian army retreated in order, and Kutuzov kept his force intact.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">133,000</div><div class="stat-lbl">French troops</div></div>
+          <div class="stat-item"><div class="stat-val">120,000</div><div class="stat-lbl">Russian troops</div></div>
+          <div class="stat-item"><div class="stat-val">75,000</div><div class="stat-lbl">Total casualties in one day</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Borodino opened the road to Moscow but did not end the war. Napoleon's failure to destroy the Russian army, combined with his refusal to commit the Guard, meant that Russia could continue fighting. It was the beginning of the end of the Russian campaign.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 6: Leipzig -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/600px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg" alt="The Coronation of Napoleon" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">Napoleon as Emperor. Leipzig brought the Empire to its end.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">October 16-19, 1813</span>
+          <span class="meta-chip chip-location">Leipzig, Germany</span>
+          <span class="meta-chip chip-defeat">French Defeat</span>
+        </div>
+        <h2 class="battle-title">Battle of Leipzig</h2>
+        <p class="battle-subtitle">The Battle of Nations</p>
+        <p>The Battle of Leipzig, also called the Battle of Nations, was the largest battle of the entire Napoleonic Wars and the largest land battle in European history before the First World War. Over 600,000 men fought over four days in and around the city of Leipzig.</p>
+        <p>Napoleon had about 185,000 men against a combined allied force that eventually grew to over 380,000 from Austria, Prussia, Russia, and Sweden. He fought skillfully and held his own on the first day, but the allied armies grew stronger each day as reinforcements arrived. On the third day, several German states that had been allied with Napoleon switched sides during the battle itself, turning the French flanks.</p>
+        <p>Napoleon ordered a retreat on the evening of October 18. The withdrawal became a disaster when a French sapper prematurely blew the single bridge over the Elster River, cutting off a rearguard of 30,000 men. Most were killed or captured. Marshal Poniatowski drowned in the river trying to escape. Napoleon crossed back into France with roughly 100,000 men. His empire in Germany was gone.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">185,000</div><div class="stat-lbl">French troops</div></div>
+          <div class="stat-item"><div class="stat-val">380,000</div><div class="stat-lbl">Allied troops</div></div>
+          <div class="stat-item"><div class="stat-val">80,000</div><div class="stat-lbl">French losses</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Leipzig effectively ended the Napoleonic Empire in Germany and made the allied invasion of France inevitable. It is the battle that destroyed Napoleon's ability to continue the war on the terms he had fought it for ten years.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle 7: Waterloo -->
+  <div class="battle-card">
+    <div class="battle-card-inner">
+      <div class="battle-img-side">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Waterloo_Battle_1815.PNG/600px-Waterloo_Battle_1815.PNG" alt="The Battle of Waterloo 1815" loading="lazy">
+        <div class="battle-img-overlay"></div>
+        <div class="battle-img-caption">The Battle of Waterloo, June 18, 1815. Contemporary engraving.</div>
+      </div>
+      <div class="battle-text">
+        <div class="battle-meta">
+          <span class="meta-chip chip-date">June 18, 1815</span>
+          <span class="meta-chip chip-location">Waterloo, Belgium</span>
+          <span class="meta-chip chip-defeat">French Defeat</span>
+        </div>
+        <h2 class="battle-title">Battle of Waterloo</h2>
+        <p class="battle-subtitle">The final battle</p>
+        <p>Waterloo is the most famous battle of the modern era, and its name has become a byword for decisive defeat. It was Napoleon's last battle, and it ended both the Hundred Days and his career as a military commander.</p>
+        <p>Napoleon attacked Wellington's Anglo-Dutch army holding a ridge near the village of Waterloo south of Brussels. The battle began later than planned, partly because Napoleon waited for the ground to dry after overnight rain. Wellington held his position through repeated French attacks. The battle hung in the balance for most of the day.</p>
+        <p>In the evening, Napoleon committed his elite Imperial Guard in a final assault on the British line. The Guard had never been repulsed in battle. Wellington had anticipated the attack and positioned his men just behind the ridge, sheltered from French artillery. When the Guard crested the ridge, they met devastating volleys at close range and were thrown back. The cry "La Garde recule!" (The Guard is retreating!) spread panic through the French army. At the same moment, the Prussian army arrived in full force on Napoleon's right flank. The French army dissolved into rout.</p>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-val">73,000</div><div class="stat-lbl">French troops</div></div>
+          <div class="stat-item"><div class="stat-val">118,000</div><div class="stat-lbl">Allied troops</div></div>
+          <div class="stat-item"><div class="stat-val">40,000</div><div class="stat-lbl">French casualties</div></div>
+        </div>
+        <div class="significance">
+          <div class="significance-label">Historical Significance</div>
+          <p>Waterloo ended the Napoleonic era. It led directly to Napoleon's second abdication and final exile to Saint Helena. The Congress of Vienna, interrupted by the Hundred Days, resumed and redrew the map of Europe in ways that shaped the continent for a century.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px 0;">
+    <a href="empire.html" class="btn-primary">Explore the French Empire &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Napoleon I</div>
+  <p>Napoleon Bonaparte (1769-1821). Emperor of the French. First Consul of the French Republic.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="life.html">His Life</a>
+    <a href="wars.html">Wars</a>
+    <a href="empire.html">The Empire</a>
+    <a href="family.html">Family</a>
+    <a href="legacy.html">Legacy</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p style="margin-top:24px;opacity:0.45;font-size:0.78rem;">All historical paintings are in the public domain. Historical archive for educational purposes.</p>
+</footer>
+
+</body>
+</html>
